@@ -90,6 +90,9 @@ export type Project = {
   accent: string;
   image: string;
 };
+const nashat="../../public/Images/nashat.png";
+const Dvld="../../public/Images/Dvld.png";
+const trainingc="../../public/Images/training.png";
 
 export const PROJECTS: Project[] = [
   {
@@ -112,12 +115,12 @@ export const PROJECTS: Project[] = [
       "AI",
     ],
 
-    demo: "https://nashat-orcin.vercel.app/",
-    github: "https://github.com/mohmedlq/Nashat",
+    demo: "https://nashat-seven.vercel.app/",
+    github: "",
 
     accent: "#5FC9B8",
 
-    image: "/src/assets/nashat.png",
+    image:nashat,
   },
 
   {
@@ -145,7 +148,7 @@ export const PROJECTS: Project[] = [
 
     accent: "#E3A75E",
 
-    image: "/src/assets/training.png",
+    image:trainingc,
   },
 
   {
@@ -174,7 +177,7 @@ export const PROJECTS: Project[] = [
 
     accent: "#8FA0AF",
 
-    image: "/src/assets/dvld.png",
+    image:Dvld,
   },
 ];
 

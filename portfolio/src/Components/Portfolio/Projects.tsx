@@ -139,8 +139,8 @@ export default function ProjectsSection() {
                     عرض مباشر
                   </a>
                 )}
-
-                <a
+                {project.github &&(
+                  <a
                   href={project.github}
                   target="_blank"
                   rel="noreferrer"
@@ -150,6 +150,9 @@ export default function ProjectsSection() {
                   <GithubMark size={14} />
                   الكود المصدري
                 </a>
+
+                )}
+                
               </div>
             </div>
           </article>

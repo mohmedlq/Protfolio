@@ -43,7 +43,7 @@ export default function Terminal({ onNavigate }: TerminalProps) {
       return;
     }
 
-    if (cmd === "whoami") {
+    if (cmd === "who ami") {
       push([
         {
           type: "out",
@@ -80,7 +80,7 @@ export default function Terminal({ onNavigate }: TerminalProps) {
     { label: "المهارات", cmd: "skills" },
     { label: "المشاريع", cmd: "projects" },
     { label: "تواصل معي", cmd: "contact" },
-    { label: "من أنا؟", cmd: "whoami" },
+    { label: "من أنا؟", cmd: "who ami" },
     { label: "تنظيف الشاشة", cmd: "clear" },
   ];
 

@@ -262,6 +262,7 @@ function CopyField({
 
           {href ? (
             <a
+            dir="ltr"
               href={href}
               style={{
                 color: COLORS.text2,
