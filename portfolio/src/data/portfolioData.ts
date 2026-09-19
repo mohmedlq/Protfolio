@@ -90,9 +90,10 @@ export type Project = {
   accent: string;
   image: string;
 };
-const nashat="../../public/Images/nashat.png";
-const Dvld="../../public/Images/Dvld.png";
-const trainingc="../../public/Images/training.png";
+
+const nashat = "/Images/nashat.png";
+const training = "/Images/training.png";
+const dvld = "/Images/Dvld.png";
 
 export const PROJECTS: Project[] = [
   {
@@ -148,7 +149,7 @@ export const PROJECTS: Project[] = [
 
     accent: "#E3A75E",
 
-    image:trainingc,
+    image:training,
   },
 
   {
@@ -177,7 +178,7 @@ export const PROJECTS: Project[] = [
 
     accent: "#8FA0AF",
 
-    image:Dvld,
+    image:dvld,
   },
 ];
 
