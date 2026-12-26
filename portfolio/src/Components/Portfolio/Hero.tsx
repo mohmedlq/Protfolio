@@ -117,7 +117,6 @@ export default function HeroSection() {
                   <span className="font-mono text-[11px] font-medium text-[var(--color-olive)]">
                     {content.hero.cardHeader}
                   </span>
-                  <LiveClock />
                 </div>
 
                 <dl className="divide-y divide-[var(--color-line)] text-sm">

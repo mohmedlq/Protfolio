@@ -204,6 +204,12 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
     return <Download className={cls} aria-hidden="true" />;
   }
 
+  useEffect(() => {
+    if (!open) return;
+    const activeEl = document.getElementById(`palette-option-${activeIndex}`);
+    activeEl?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, open]);
+
   const handleClose = () => {
     setQuery("");
     setActiveIndex(0);
@@ -217,6 +223,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
           role="dialog"
           aria-modal="true"
           aria-label={content.controls.quickJump}
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -262,7 +269,10 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
             </div>
 
             {/* Results */}
-            <div className="max-h-[55vh] overflow-y-auto p-2">
+            <div
+              data-lenis-prevent
+              className="max-h-[55vh] overflow-y-auto overscroll-contain p-2"
+            >
               {grouped.length === 0 ? (
                 <p className="px-4 py-10 text-center text-sm text-[var(--color-ink-muted)]">
                   {content.palette.noResults}
@@ -277,7 +287,12 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       {entries.map(({ item, flatIndex }) => {
                         const isSelected = flatIndex === activeIndex;
                         return (
-                          <li key={item.id} role="option" aria-selected={isSelected}>
+                          <li
+                            key={item.id}
+                            id={`palette-option-${flatIndex}`}
+                            role="option"
+                            aria-selected={isSelected}
+                          >
                             <button
                               type="button"
                               onMouseEnter={() => setActiveIndex(flatIndex)}
