@@ -1,273 +1,85 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-
-import Navbar from "../Components/Portfolio/NavBar";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import NavBar from "../Components/Portfolio/NavBar";
 import HeroSection from "../Components/Portfolio/Hero";
-import AboutSection from "../Components/Portfolio/About";
-import SkillsSection from "../Components/Portfolio/Skills";
 import ProjectsSection from "../Components/Portfolio/Projects";
+import SkillsSection from "../Components/Portfolio/Skills";
+import AboutSection from "../Components/Portfolio/About";
 import ContactSection from "../Components/Portfolio/Contact";
 import Footer from "../Components/Portfolio/Footer";
-
-import {
-  COLORS,
-} from "../Components/PortfolioHelpers";
-
-import {
-  NAV_ITEMS,
-} from "../data/portfolioData";
+import { usePreferences } from "../context/PreferencesContext";
+import { getPortfolioContent } from "../data/portfolioContent";
 
 export default function Portfolio() {
-  const [active, setActive] =
-    useState("hero");
-
-  const [menuOpen, setMenuOpen] =
-    useState(false);
-
-  const [scrolled, setScrolled] =
-    useState(false);
-
-  const sectionRefs = useRef<
-    Record<string, HTMLElement | null>
-  >({});
-
-  /* -------------------------------------------------- */
-  /* SCROLL                                              */
-  /* -------------------------------------------------- */
+  const [activeSection, setActiveSection] = useState("home");
+  const location = useLocation();
+  const { lang } = usePreferences();
+  const content = getPortfolioContent(lang);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    document.title = content.metaTitle;
+  }, [content.metaTitle]);
 
-    window.addEventListener(
-      "scroll",
-      handleScroll
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace("#", "");
+      const target = document.getElementById(targetId);
+      if (target) {
+        window.requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+    }
+  }, [location.hash]);
+
+  useEffect(() => {
+    const sections = content.nav
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
     );
 
-    return () =>
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
-  }, []);
-
-  /* -------------------------------------------------- */
-  /* ACTIVE SECTION                                     */
-  /* -------------------------------------------------- */
-
-  useEffect(() => {
-    const observer =
-      new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActive(entry.target.id);
-            }
-          });
-        },
-        {
-          rootMargin:
-            "-45% 0px -45% 0px",
-        }
-      );
-
-    NAV_ITEMS.forEach((item) => {
-      const element =
-        sectionRefs.current[item.id];
-
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    return () =>
-      observer.disconnect();
-  }, []);
-
-  /* -------------------------------------------------- */
-  /* NAVIGATION                                         */
-  /* -------------------------------------------------- */
-
-  function goTo(id: string) {
-    setMenuOpen(false);
-
-    sectionRefs.current[
-      id
-    ]?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [content.nav]);
 
   return (
-    <div
-      dir="rtl"
-      style={{
-        background: COLORS.bg,
-        color: COLORS.text1,
-      }}
-      className="relative min-h-screen overflow-hidden"
-    >
-      {/* ---------------------------------------------- */}
-      {/* GLOBAL FONT + ANIMATION                         */}
-      {/* ---------------------------------------------- */}
+    <div id="top" className="paper-grain min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <a
+        href="#main-content"
+        style={{ color: "var(--on-ink)" }}
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-sm"
+      >
+        {content.skipToContent}
+      </a>
 
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+      <NavBar activeSection={activeSection} />
 
-        @keyframes floatOrb {
-          0%, 100% {
-            transform: translateY(0);
-          }
-
-          50% {
-            transform: translateY(-18px);
-          }
-        }
-
-        @keyframes packetX {
-          0% {
-            transform: translateX(-10vw);
-            opacity: 0;
-          }
-
-          10% {
-            opacity: 1;
-          }
-
-          90% {
-            opacity: 1;
-          }
-
-          100% {
-            transform: translateX(110vw);
-            opacity: 0;
-          }
-        }
-
-        .orb {
-          animation: floatOrb 9s ease-in-out infinite;
-        }
-
-        .packet {
-          animation: packetX 16s linear infinite;
-        }
-
-        ::selection {
-          background: ${COLORS.amber}55;
-        }
-      `}</style>
-
-      {/* ---------------------------------------------- */}
-      {/* BACKGROUND                                      */}
-      {/* ---------------------------------------------- */}
-
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div
-          className="orb absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full blur-3xl"
-          style={{
-            background: `${COLORS.amber}0D`,
-          }}
-        />
-
-        <div
-          className="orb absolute -left-32 top-[50%] h-[380px] w-[380px] rounded-full blur-3xl"
-          style={{
-            background: `${COLORS.teal}0D`,
-            animationDelay: "2s",
-          }}
-        />
-
-        <span
-          className="packet absolute h-[2px] w-16 rounded-full"
-          style={{
-            top: "22%",
-            background: `linear-gradient(90deg, transparent, ${COLORS.amber}66, transparent)`,
-          }}
-        />
-
-        <span
-          className="packet absolute h-[2px] w-16 rounded-full"
-          style={{
-            top: "68%",
-            background: `linear-gradient(90deg, transparent, ${COLORS.teal}55, transparent)`,
-            animationDelay: "6s",
-          }}
-        />
-      </div>
-
-      {/* ---------------------------------------------- */}
-      {/* NAVBAR                                          */}
-      {/* ---------------------------------------------- */}
-
-      <Navbar
-        active={active}
-        menuOpen={menuOpen}
-        scrolled={scrolled}
-        onNavigate={goTo}
-        onToggleMenu={() =>
-          setMenuOpen((value) => !value)
-        }
-      />
-
-      {/* ---------------------------------------------- */}
-      {/* CONTENT                                         */}
-      {/* ---------------------------------------------- */}
-
-      <main className="relative z-10">
-        <div
-          ref={(element) => {
-            sectionRefs.current.hero =
-              element;
-          }}
-        >
-          <HeroSection
-            onNavigate={goTo}
-          />
-        </div>
-
-        <div
-          ref={(element) => {
-            sectionRefs.current.about =
-              element;
-          }}
-        >
-          <AboutSection />
-        </div>
-
-        <div
-          ref={(element) => {
-            sectionRefs.current.skills =
-              element;
-          }}
-        >
-          <SkillsSection />
-        </div>
-
-        <div
-          ref={(element) => {
-            sectionRefs.current.projects =
-              element;
-          }}
-        >
-          <ProjectsSection />
-        </div>
-
-        <div
-          ref={(element) => {
-            sectionRefs.current.contact =
-              element;
-          }}
-        >
-          <ContactSection />
-        </div>
-
-        <Footer onNavigate={goTo} />
+      <main id="main-content">
+        <HeroSection />
+        <ProjectsSection />
+        <SkillsSection />
+        <AboutSection />
+        <ContactSection />
       </main>
+
+      <Footer />
     </div>
   );
 }
