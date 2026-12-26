@@ -1,116 +1,67 @@
+import { usePreferences } from "../../context/PreferencesContext";
+import { getPortfolioContent } from "../../data/portfolioContent";
 import {
-  Server,
-  Code2,
-  LayoutTemplate,
-} from "lucide-react";
-
-import {
-  COLORS,
-  FONT_HEAD,
-  FONT_MONO,
-  Eyebrow,
-} from "../PortfolioHelpers";
+  Reveal,
+  SpotlightCard,
+  StaggerGroup,
+  StaggerItem,
+} from "../Motion/Primitives";
 
 export default function AboutSection() {
+  const { lang } = usePreferences();
+  const content = getPortfolioContent(lang);
+
   return (
-    <section
-      id="about"
-      style={{
-        borderTop: `1px solid ${COLORS.border}`,
-        borderBottom: `1px solid ${COLORS.border}`,
-        background: "#0C1015",
-      }}
-      className="relative overflow-hidden"
-    >
-      {/* Subtle Background Glow */}
-      <div className="absolute left-1/2 top-0 -z-10 h-[500px] w-[800px] -translate-x-1/2 opacity-20 blur-[120px]"
-           style={{ background: `radial-gradient(circle, ${COLORS.amber}30, transparent 70%)` }} 
-      />
-
-      <div className="mx-auto max-w-6xl px-5 py-24">
-        
-        {/* Header Section (Centered) */}
-        <div className="flex flex-col items-center text-center gap-4">
-          <Eyebrow>نبذة عني</Eyebrow>
-
-          <h2
-            style={{ fontFamily: FONT_HEAD, color: COLORS.text1 }}
-            className="text-3xl font-black tracking-tight sm:text-4xl"
-          >
-            لا أكتب الكود فقط، بل <span style={{ color: COLORS.amber }}>أبني أنظمة</span>.
-          </h2>
-
-          <p
-            style={{ color: COLORS.text2 }}
-            className="mt-2 max-w-2xl text-base leading-relaxed sm:text-lg"
-          >
-            مطور برمجيات أهتم بهندسة النظم وحل المشاكل المعقدة. تتنوع خبرتي بين بناء الـ 
-            <span style={{ fontFamily: FONT_MONO, color: COLORS.text1 }} className="mx-1 font-bold">RESTful APIs</span> 
-            المتينة، وتطبيق هياكل البيانات لتحسين الأداء، وصولاً إلى تصميم واجهات مستخدم تفاعلية. أؤمن بأن البرمجة أداة لخلق تأثير حقيقي.
+    <section id="about" className="border-b border-[var(--color-line)]">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <Reveal>
+          <p className="font-mono text-xs font-medium text-[var(--color-bronze)]">
+            {content.about.eyebrow}
           </p>
-        </div>
 
-        {/* Feature Cards Grid */}
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <AboutCard
-            icon={<Server size={22} />}
-            title="هندسة الـ Backend"
-            description="تصميم وبناء واجهات برمجة تطبيقات (APIs) وهيكلة قواعد بيانات متينة وقابلة للتوسع باستخدام C# وتقنيات الخوادم الحديثة."
-          />
+          <div className="mt-4 grid gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left pull statement */}
+            <div className="lg:col-span-5">
+              <h2 className="text-3xl font-bold leading-tight text-[var(--color-ink)] sm:text-[2.2rem]">
+                {content.about.headline}
+              </h2>
 
-          <AboutCard
-            icon={<Code2 size={22} />}
-            title="المنطق والخوارزميات"
-            description="تطبيق مفاهيم البرمجة الكائنية (OOP) وهياكل البيانات لبناء حلول برمجية فعّالة، سواء في تطبيقات الويب أو الأنظمة المدمجة."
-          />
+              <p className="mt-5 font-mono text-xs text-[var(--color-olive)]">
+                {content.about.locationNote}
+              </p>
+            </div>
 
-          <AboutCard
-            icon={<LayoutTemplate size={22} />}
-            title="واجهات تفاعلية"
-            description="تحويل الأفكار إلى واجهات مرئية باستخدام React، مع الاهتمام بأدق تفاصيل تجربة المستخدم والتجاوب مع مختلف الشاشات."
-          />
-        </div>
+            {/* Right authentic narrative */}
+            <div className="space-y-5 text-base leading-relaxed text-[var(--color-ink-secondary)] lg:col-span-7">
+              {content.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Engineering principles */}
+        <StaggerGroup
+          className="mt-16 grid gap-6 border-t border-[var(--color-line)] pt-12 md:grid-cols-3"
+          staggerDelay={0.1}
+        >
+          {content.about.principles.map((principle, idx) => (
+            <StaggerItem key={idx}>
+              <SpotlightCard className="h-full rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--color-line-strong)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.06)]">
+                <p className="font-mono text-xs font-medium text-[var(--color-bronze)]">
+                  0{idx + 1}
+                </p>
+                <h3 className="mt-2.5 text-base font-bold text-[var(--color-ink)]">
+                  {principle.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                  {principle.detail}
+                </p>
+              </SpotlightCard>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </div>
     </section>
-  );
-}
-
-type AboutCardProps = {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-};
-
-function AboutCard({ icon, title, description }: AboutCardProps) {
-  return (
-    <div
-      style={{
-        border: `1px solid ${COLORS.border}`,
-        background: `${COLORS.surface}80`, // Slightly transparent background
-      }}
-      className="group relative flex flex-col items-center rounded-3xl p-8 text-center backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:bg-[#161b22] hover:shadow-xl"
-    >
-      {/* Icon Wrapper with glowing effect on hover */}
-      <div 
-        style={{ color: COLORS.amber, background: `${COLORS.amber}15` }}
-        className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110"
-      >
-        {icon}
-      </div>
-
-      <h3
-        style={{ fontFamily: FONT_HEAD, color: COLORS.text1 }}
-        className="text-lg font-bold"
-      >
-        {title}
-      </h3>
-
-      <p
-        style={{ color: COLORS.text3 }}
-        className="mt-3 text-sm leading-relaxed"
-      >
-        {description}
-      </p>
-    </div>
   );
 }

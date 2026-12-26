@@ -1,335 +1,203 @@
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Download,
-  Check,
-  Copy,
-} from "lucide-react";
-
 import { useState } from "react";
-
-import { CONTACTS } from "../../data/portfolioData";
-
-import {
-  COLORS,
-  FONT_HEAD,
-  FONT_MONO,
-  Eyebrow,
-  GithubMark,
-  LinkedinMark,
-  WhatsappMark,
-} from "../PortfolioHelpers";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Copy, Download, ExternalLink } from "lucide-react";
+import { usePreferences } from "../../context/PreferencesContext";
+import { CONTACTS, getPortfolioContent } from "../../data/portfolioContent";
+import { Magnetic, Reveal } from "../Motion/Primitives";
+import { GithubIcon, LinkedinIcon } from "./Icons";
+import cvFileUrl from "../../data/MohamedIssa_CV.pdf";
 
 export default function ContactSection() {
-  function handleDownloadCV() {
-    const link = document.createElement("a");
-
-    link.href = "/MohamedIssa_CV";
-    link.download = "Mohmed-CV.pdf";
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  return (
-    <section
-      id="contact"
-      className="mx-auto max-w-6xl px-5 py-20"
-    >
-      <div
-        style={{
-          border: `1px solid ${COLORS.border}`,
-          background: COLORS.surface,
-        }}
-        className="rounded-[1.75rem] p-8 sm:p-12"
-      >
-        {/* HEADER */}
-        <Eyebrow>لنتواصل</Eyebrow>
-
-        <h2
-          style={{
-            fontFamily: FONT_HEAD,
-            color: COLORS.text1,
-          }}
-          className="mt-4 max-w-xl text-2xl font-extrabold leading-[1.6] sm:text-3xl"
-        >
-          فكرة، مشروع، أو حتى{" "}
-          <span style={{ color: COLORS.amber }}>
-            مجرد نقاش تقني.
-          </span>
-        </h2>
-
-        <p
-          style={{
-            color: COLORS.text3,
-          }}
-          className="mt-4 max-w-lg text-sm leading-7"
-        >
-          إذا كنت تريد التعرف أكثر على مشاريعي
-          أو مناقشة فكرة أو فرصة، يسعدني التواصل.
-        </p>
-
-        {/* SOCIAL + CV */}
-        <div className="mt-8 flex flex-wrap gap-3">
-          {/* WHATSAPP */}
-          <a
-            href={CONTACTS.whatsapp}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              background: COLORS.amber,
-              color: COLORS.bg,
-              fontFamily: FONT_HEAD,
-            }}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-transform hover:-translate-y-0.5"
-          >
-            <WhatsappMark size={16} />
-
-            تواصل معي
-          </a>
-
-          {/* GITHUB */}
-          <a
-            href={CONTACTS.github}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              border: `1px solid ${COLORS.border}`,
-              color: COLORS.text2,
-              fontFamily: FONT_HEAD,
-            }}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:opacity-80"
-          >
-            <GithubMark size={16} />
-
-            GitHub
-          </a>
-
-          {/* LINKEDIN */}
-          <a
-            href={CONTACTS.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              border: `1px solid ${COLORS.border}`,
-              color: COLORS.text2,
-              fontFamily: FONT_HEAD,
-            }}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:opacity-80"
-          >
-            <LinkedinMark size={16} />
-
-            LinkedIn
-          </a>
-
-          {/* DOWNLOAD CV 
-        <button
-  type="button"
-  onClick={handleDownloadCV}
-  style={{
-    border: `1px solid ${COLORS.border}`,
-    color: COLORS.text2,
-    fontFamily: FONT_HEAD,
-  }}
-  className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:opacity-80"
->
-  <Download
-    size={16}
-    style={{
-      color: COLORS.amber,
-    }}
-  />
-
-  تحميل CV
-</button>
-*/}
-        </div>
-
-        {/* CONTACT DETAILS */}
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <CopyField
-            icon={Mail}
-            label="Email"
-            value={CONTACTS.email}
-          />
-
-          <CopyField
-            icon={Phone}
-            label="Phone"
-            value={CONTACTS.phone}
-            href={CONTACTS.phoneHref}
-          />
-
-          <CopyField
-            icon={MapPin}
-            label="Location"
-            value={CONTACTS.location}
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* =========================================================
-   COPY FIELD
-========================================================= */
-
-type CopyFieldProps = {
-  icon: React.ElementType;
-  label: string;
-  value: string;
-  href?: string;
-};
-
-function CopyField({
-  icon: Icon,
-  label,
-  value,
-  href,
-}: CopyFieldProps) {
+  const { lang } = usePreferences();
+  const content = getPortfolioContent(lang);
   const [copied, setCopied] = useState(false);
 
-  async function copyValue() {
+  async function handleCopyEmail() {
     try {
-      await navigator.clipboard.writeText(value);
-
+      await navigator.clipboard.writeText(CONTACTS.email);
       setCopied(true);
-
-      setTimeout(() => {
-        setCopied(false);
-      }, 1500);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
   }
 
   return (
-    <div
-      style={{
-        border: `1px solid ${COLORS.border}`,
-        background: COLORS.bg,
-      }}
-      className="
-        flex
-        min-w-0
-        items-center
-        justify-between
-        gap-3
-        rounded-2xl
-        p-5
-      "
-    >
-      {/* LEFT CONTENT */}
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        {/* ICON */}
-        <div
-          style={{
-            border: `1px solid ${COLORS.border}`,
-            background: COLORS.surface2,
-          }}
-          className="
-            flex
-            h-10
-            w-10
-            shrink-0
-            items-center
-            justify-center
-            rounded-xl
-          "
-        >
-          <Icon
-            size={17}
-            style={{
-              color: COLORS.amber,
-            }}
-          />
-        </div>
+    <section id="contact" className="contact-warmth bg-[var(--color-surface)]">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <Reveal>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left invitation */}
+            <div className="lg:col-span-6">
+              <p className="font-mono text-xs font-medium text-[var(--color-bronze)]">
+                {content.contact.eyebrow}
+              </p>
+              <h2 className="mt-3 text-3xl font-bold text-[var(--color-ink)] sm:text-4xl">
+                {content.contact.title}
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                {content.contact.intro}
+              </p>
 
-        {/* TEXT */}
-        <div className="min-w-0 flex-1">
-          <p
-            style={{
-              fontFamily: FONT_MONO,
-              color: COLORS.text3,
-            }}
-            className="text-[9.5px]"
-          >
-            {label}
-          </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Magnetic>
+                  <a
+                    href={`mailto:${CONTACTS.email}`}
+                    style={{ color: "var(--on-olive)" }}
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--color-olive)] px-6 py-2.5 text-sm font-semibold shadow-[0_2px_10px_rgba(73,94,69,0.2)] transition-all duration-200 hover:bg-[var(--color-olive-hover)] active:scale-[0.98]"
+                  >
+                    {content.contact.sendEmail}
+                  </a>
+                </Magnetic>
 
-          {href ? (
-            <a
-            dir="ltr"
-              href={href}
-              style={{
-                color: COLORS.text2,
-              }}
-              className="
-                mt-1
-                block
-                max-w-full
-                overflow-hidden
-                text-ellipsis
-                break-all
-                text-xs
-                leading-5
-                hover:opacity-80
-              "
-            >
-              {value}
-            </a>
-          ) : (
-            <p
-              style={{
-                color: COLORS.text2,
-              }}
-              className="
-                mt-1
-                max-w-full
-                overflow-hidden
-                break-all
-                text-xs
-                leading-5
-              "
-            >
-              {value}
-            </p>
-          )}
-        </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-paper)] px-5 py-2.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:border-[var(--color-bronze-line)] hover:bg-[var(--color-bronze-tint)] active:scale-[0.98]"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {copied ? (
+                      <motion.span
+                        key="copied"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.16 }}
+                        className="inline-flex items-center gap-2 text-[var(--color-olive)]"
+                      >
+                        <Check size={15} aria-hidden="true" />
+                        <span>{content.contact.emailCopied}</span>
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="copy"
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.16 }}
+                        className="inline-flex items-center gap-2"
+                      >
+                        <Copy size={15} aria-hidden="true" />
+                        <span>{content.contact.copyEmail}</span>
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </button>
+
+                <a
+                  href={cvFileUrl}
+                  download="Mohamed_Ebrahim_Adam_CV.pdf"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-[var(--color-ink-secondary)] transition-colors hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  <span>{content.contact.downloadCv}</span>
+                </a>
+              </div>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copied ? content.contact.copiedAnnouncement : ""}
+              </span>
+            </div>
+
+            {/* Right structured contact directory */}
+            <div className="lg:col-span-6">
+              <dl className="divide-y divide-[var(--color-line)] rounded-2xl border border-[var(--color-line)] bg-[var(--color-paper)] px-5 sm:px-6">
+                <div className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center">
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">
+                    {content.contact.emailLabel}
+                  </dt>
+                  <dd>
+                    <a
+                      dir="ltr"
+                      href={`mailto:${CONTACTS.email}`}
+                      className="text-sm font-medium text-[var(--color-ink)] transition-colors hover:text-[var(--color-olive)]"
+                    >
+                      {CONTACTS.email}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center">
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">
+                    {content.contact.githubLabel}
+                  </dt>
+                  <dd>
+                    <a
+                      dir="ltr"
+                      href={CONTACTS.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:text-[var(--color-olive)]"
+                    >
+                      <GithubIcon size={15} />
+                      <span>{CONTACTS.githubHandle}</span>
+                      <ExternalLink
+                        size={13}
+                        aria-hidden="true"
+                        className="text-[var(--color-ink-muted)]"
+                      />
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center">
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">
+                    {content.contact.linkedinLabel}
+                  </dt>
+                  <dd>
+                    <a
+                      dir="ltr"
+                      href={CONTACTS.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-ink)] transition-colors hover:text-[var(--color-olive)]"
+                    >
+                      <LinkedinIcon size={15} />
+                      <span>{CONTACTS.linkedinLabel}</span>
+                      <ExternalLink
+                        size={13}
+                        aria-hidden="true"
+                        className="text-[var(--color-ink-muted)]"
+                      />
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center">
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">
+                    {content.contact.phoneLabel}
+                  </dt>
+                  <dd className="flex items-center gap-4">
+                    <a
+                      dir="ltr"
+                      href={CONTACTS.phoneHref}
+                      className="text-sm font-medium text-[var(--color-ink)] transition-colors hover:text-[var(--color-olive)]"
+                    >
+                      {CONTACTS.phone}
+                    </a>
+                    <a
+                      href={CONTACTS.whatsapp}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-mono text-xs text-[var(--color-olive)] underline underline-offset-4 hover:text-[var(--color-olive-hover)]"
+                    >
+                      {content.contact.whatsapp}
+                    </a>
+                  </dd>
+                </div>
+
+                <div className="flex flex-col justify-between gap-1 py-4 sm:flex-row sm:items-center">
+                  <dt className="font-mono text-xs text-[var(--color-ink-muted)]">
+                    {content.contact.locationLabel}
+                  </dt>
+                  <dd className="text-sm text-[var(--color-ink-secondary)]">
+                    {content.contact.locationValue}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </Reveal>
       </div>
-
-      {/* COPY BUTTON */}
-      <button
-        type="button"
-        onClick={copyValue}
-        style={{
-          border: `1px solid ${COLORS.border}`,
-          color: copied
-            ? COLORS.teal
-            : COLORS.text3,
-        }}
-        className="
-          flex
-          h-8
-          w-8
-          shrink-0
-          items-center
-          justify-center
-          rounded-lg
-          transition-all
-          hover:opacity-80
-        "
-        aria-label={`نسخ ${label}`}
-      >
-        {copied ? (
-          <Check size={13} />
-        ) : (
-          <Copy size={13} />
-        )}
-      </button>
-    </div>
+    </section>
   );
 }
