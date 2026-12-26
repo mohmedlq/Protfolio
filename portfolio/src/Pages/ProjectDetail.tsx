@@ -420,6 +420,53 @@ export default function ProjectDetail() {
                     ))}
                   </ul>
 
+                  {project.caseStudy.traction && (
+                    <div className="mt-8 space-y-6">
+                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {project.caseStudy.traction.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-4"
+                          >
+                            <p
+                              dir="ltr"
+                              className="font-display text-2xl font-extrabold text-[var(--color-ink)]"
+                            >
+                              {metric.value}
+                            </p>
+                            <p className="mt-1 text-xs font-semibold text-[var(--color-olive)]">
+                              {metric.label}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-[var(--color-ink-muted)]">
+                              {metric.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="grid gap-5 md:grid-cols-2">
+                        {project.caseStudy.traction.proofImages.map((proof) => (
+                          <figure
+                            key={proof.src}
+                            className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)]"
+                          >
+                            <div className="aspect-[16/10] w-full overflow-hidden bg-[var(--color-paper)]">
+                              <img
+                                src={proof.src}
+                                alt={proof.alt}
+                                loading="lazy"
+                                className="h-full w-full object-contain"
+                              />
+                            </div>
+                            <figcaption className="border-t border-[var(--color-line)] px-4 py-2.5 font-mono text-[11px] text-[var(--color-ink-secondary)]">
+                              {proof.caption}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {project.caseStudy.honestyNote && (
                     <p className="mt-6 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-5 py-4 text-sm text-[var(--color-ink-secondary)]">
                       <span className="font-mono text-xs font-medium text-[var(--color-ink)]">
