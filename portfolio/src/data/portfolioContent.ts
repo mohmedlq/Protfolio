@@ -41,6 +41,11 @@ export type Project = {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  gallery?: {
+    src: string;
+    alt: string;
+    caption: string;
+  }[];
   diagramKey?: "mowathib" | "nashat" | "training-center" | "dvld";
   caseStudy: {
     problem: string[];
@@ -51,6 +56,10 @@ export type Project = {
     challenges: ProjectChallenge[];
     results: string[];
     honestyNote?: string;
+    traction?: {
+      metrics: { value: string; label: string; detail: string }[];
+      proofImages: { src: string; alt: string; caption: string }[];
+    };
   };
 };
 
@@ -534,6 +543,32 @@ const enContent: PortfolioCopy = {
         "TypeScript",
         "TanStack Query",
       ],
+      image: "/Images/mowathib-landing.jpg",
+      imageAlt: "Mowathib landing page with live interactive attendance preview",
+      imageWidth: 1920,
+      imageHeight: 1080,
+      gallery: [
+        {
+          src: "/Images/mowathib-landing.jpg",
+          alt: "Mowathib landing page showcasing real-time school attendance management",
+          caption: "Landing Page",
+        },
+        {
+          src: "/Images/mowathib-dashboard.png",
+          alt: "Mowathib live monitoring dashboard with class pulse heatmap and daily attendance rate",
+          caption: "Live Monitoring Dashboard",
+        },
+        {
+          src: "/Images/mowathib-reports.jpg",
+          alt: "Mowathib reports and analytics center with weekly discipline trends and absence breakdowns",
+          caption: "Reports & Analytics Center",
+        },
+        {
+          src: "/Images/mowathib-years.png",
+          alt: "Mowathib academic years and 18-week schedule management view",
+          caption: "Academic Years & Weeks",
+        },
+      ],
       diagramKey: "mowathib",
       caseStudy: {
         problem: [
@@ -613,9 +648,23 @@ const enContent: PortfolioCopy = {
         results: [
           "Unified student management, enrollment tracking, attendance recording, history review, and reporting into a single structured platform.",
           "Established a maintainable full-stack codebase with strict TypeScript contracts on the client and layered ASP.NET Core services backed by PostgreSQL.",
+          "Officially recognized with a Certificate of Appreciation from Prince Abdulmajeed bin Abdulaziz High School, signed by Principal Musaed bin Mubasher Al-Shehri and stamped with the school's official seal.",
         ],
+        traction: {
+          metrics: [
+            { value: "1448H", label: "Official Recognition", detail: "Certificate of Appreciation" },
+            { value: "Verified", label: "Principal & Seal", detail: "Prince Abdulmajeed High School" },
+          ],
+          proofImages: [
+            {
+              src: "/Images/mowathib-certificate.jpg",
+              alt: "Official Certificate of Appreciation for developing Mowathib, signed by the school principal and stamped with the school seal",
+              caption: "Official Certificate of Appreciation (Prince Abdulmajeed bin Abdulaziz High School, signed & sealed)",
+            },
+          ],
+        },
         honestyNote:
-          "Mowathib is an active private platform. Live deployment URLs, repository links, and production screenshots are not publicly linked here.",
+          "Mowathib is an active private platform. Live deployment URLs and source repository links are kept private.",
       },
     },
     {
@@ -643,11 +692,33 @@ const enContent: PortfolioCopy = {
         "PDF Generation",
       ],
       liveUrl: "https://nashat-seven.vercel.app/",
-      image: "/Images/nashat.png",
+      image: "/Images/nashat-landing.png",
       imageAlt:
         "Nashat web application landing interface for school activity content and report generation",
       imageWidth: 1920,
       imageHeight: 1080,
+      gallery: [
+        {
+          src: "/Images/nashat-landing.png",
+          alt: "Nashat landing page for school activity content, broadcasts, and reports",
+          caption: "Landing Page",
+        },
+        {
+          src: "/Images/nashat-assistant.png",
+          alt: "Nashat AI-assisted content workspace with quick templates for reports and morning broadcasts",
+          caption: "AI Content Workspace",
+        },
+        {
+          src: "/Images/nashat-reports.jpg",
+          alt: "Nashat school activity reports library with filterable national and school templates",
+          caption: "Reports Library",
+        },
+        {
+          src: "/Images/nashat-broadcasts.jpg",
+          alt: "Nashat morning broadcasts library organized by grade level",
+          caption: "Broadcasts Library",
+        },
+      ],
       diagramKey: "nashat",
       caseStudy: {
         problem: [
@@ -711,8 +782,29 @@ const enContent: PortfolioCopy = {
         ],
         results: [
           "Deployed live at nashat-seven.vercel.app for school activity content and report workflows.",
-          "Combined activity planning, broadcast libraries, AI-assisted drafting, and print-ready PDF generation into one cohesive web tool.",
+          "Reached 4,500+ total users, including 3,009 visitors and 11,191 page views in the first month alone (1.3K visitors to /generator, 1.2K to /, and 1K to /reports).",
+          "Shared organically on X by @HsM0help (educational account for teachers), earning 11.3K views, 155 likes, 61 bookmarks, and 29 reposts.",
         ],
+        traction: {
+          metrics: [
+            { value: "4,500+", label: "Total Users", detail: "3,009 in the first month" },
+            { value: "11,191", label: "Page Views", detail: "First month (Vercel Analytics)" },
+            { value: "11.3K", label: "X Post Views", detail: "Organic share by @HsM0help" },
+            { value: "155 / 61", label: "Likes / Bookmarks", detail: "29 reposts on X" },
+          ],
+          proofImages: [
+            {
+              src: "/Images/nashat-analytics.jpg",
+              alt: "Vercel Analytics showing 3,009 visitors and 11,191 page views in 30 days for nashat-seven.vercel.app",
+              caption: "Vercel Analytics (30-day period: 3,009 visitors, 11,191 page views)",
+            },
+            {
+              src: "/Images/nashat-x-proof.png",
+              alt: "X post by @HsM0help sharing Nashat with 11.3K views, 155 likes, 61 bookmarks, and 29 reposts",
+              caption: "Organic share on X by @HsM0help (155 likes, 61 bookmarks, 11.3K views)",
+            },
+          ],
+        },
         honestyNote:
           "The application is deployed publicly, while the source repository remains private.",
       },
@@ -924,76 +1016,76 @@ const arContent: PortfolioCopy = {
     quickJumpHint: "Ctrl K",
   },
   palette: {
-    placeholder: "انتقل إلى قسم أو مشروع أو إجراء...",
-    noResults: "لم يتم العثور على نتائج مطابقة.",
-    sectionsGroup: "الأقسام",
-    projectsGroup: "دراسات الحالة",
+    placeholder: "ابحث عن قسم أو مشروع أو إجراء...",
+    noResults: "ما لقيت نتائج تطابق بحثك.",
+    sectionsGroup: "أقسام الموقع",
+    projectsGroup: "تفاصيل المشاريع",
     actionsGroup: "إجراءات سريعة",
-    toggleTheme: "تبديل المظهر الفاتح / الداكن",
+    toggleTheme: "تبديل المظهر (داكن / فاتح)",
     toggleLanguage: "التبديل إلى الإنجليزية (English)",
     copyEmail: "نسخ البريد الإلكتروني",
-    emailCopied: "تم نسخ البريد!",
+    emailCopied: "تم النسخ!",
     downloadCv: "تحميل السيرة الذاتية (PDF)",
     closeHint: "Esc للإغلاق",
     navigateHint: "الأسهم للتنقل",
-    selectHint: "Enter للاختيار",
+    selectHint: "Enter للفتح",
   },
   hero: {
-    eyebrow: "محمد إبراهيم آدم · مطور Full-Stack",
-    headline: "أبني برمجيات عملية تحل مشاكل حقيقية.",
+    eyebrow: "محمد إبراهيم آدم · مطور برمجيات متكامل",
+    headline: "أبني برمجيات عملية تخدم الناس فعليا.",
     highlightWords: ["برمجيات", "عملية"],
-    bodyPrefix: "مطور برمجيات متكامل أركز على ",
+    bodyPrefix: "أركز في عملي على ",
     bodyStack: "ASP.NET Core و C# و React و TypeScript",
     bodySuffix:
-      ". أصمم أنظمة خلفية منظمة وقواعد بيانات علائقية وواجهات ويب واضحة لأدوات تشغيلية يعتمد عليها المستخدمون فعليا، من منصات حضور المدارس إلى أنظمة التقارير والأنشطة.",
-    ctaPrimary: "استعرض أعمالي",
+      "، من تصميم قواعد البيانات والـ APIs حتى بناء واجهات ويب سريعة وواضحة. أهتم بالأنظمة التي تحل مشاكل حقيقية في أرض الواقع، مثل متابعة حضور المدارس وتنظيم الأنشطة والتقارير.",
+    ctaPrimary: "تصفح المشاريع",
     ctaSecondary: "تواصل معي",
-    ctaGithub: "صفحة GitHub",
-    cardHeader: "الملف الهندسي",
-    remoteReady: "متاح للعمل عن بعد",
+    ctaGithub: "حسابي على GitHub",
+    cardHeader: "نبذة تقنية سريعة",
+    remoteReady: "متاح عن بعد",
     localTimeLabel: "توقيت الرياض",
     primaryStackLabel: "التقنيات الأساسية",
     primaryStackValue: "ASP.NET Core, C#, EF Core, PostgreSQL, React, TypeScript",
-    focusLabel: "التركيز الهندسي",
+    focusLabel: "مجال التركيز",
     focusValue:
-      "هندسة الأنظمة الخلفية، تصميم قواعد البيانات العلائقية، بناء REST APIs، وتسليم المنتجات المتكاملة.",
-    recentLabel: "أحدث المنصات",
+      "بناء الأنظمة الخلفية (Backend)، تصميم قواعد البيانات، واجهات REST API، وتطوير منتجات الويب كاملة.",
+    recentLabel: "أحدث أعمالي",
     recentValue: "مواظب (إدارة الحضور) ونشاط (الأنشطة المدرسية)",
     locationLabel: "الموقع",
-    locationValue: "المملكة العربية السعودية (متاح عن بعد)",
-    shortcutTip: "اضغط Ctrl+K من أي مكان للتنقل السريع أو تبديل المظهر.",
+    locationValue: "السعودية (متاح للعمل عن بعد)",
+    shortcutTip: "اضغط Ctrl+K للانتقال السريع بين الأقسام أو تبديل المظهر.",
   },
   work: {
-    eyebrow: "01 / أعمال مختارة",
-    title: "الأنظمة والمنتجات الرئيسية",
+    eyebrow: "01 / أعمالي",
+    title: "مشاريع ومنتجات بنيتها من الصفر",
     intro:
-      "أدوات تشغيلية وأنظمة خلفية حقيقية مبنية حول تدفقات عمل واضحة، نماذج بيانات سليمة، وهندسة قابلة للصيانة.",
+      "نماذج من أنظمة ومنصات حقيقية ركزت فيها على فهم المشكلة أولا، ثم بناء بنية برمجية متماسكة وسهلة التطوير.",
     additionalEyebrow: "أنظمة خلفية وسطح مكتب",
-    additionalTitle: "مشاريع مكتملة إضافية",
+    additionalTitle: "مشاريع أخرى مكتملة",
     additionalIntro:
-      "أنظمة مفتوحة المصدر مكتملة تركز على الطبقات المنظمة وقواعد البيانات العلائقية وقواعد العمل الصارمة.",
-    foundationalEyebrow: "تأسيس هندسي",
-    roleContributionLabel: "الدور والمساهمة",
+      "مشاريع مفتوحة المصدر ركزت فيها على فصل الطبقات وتنظيم قواعد البيانات وتطبيق قواعد العمل بدقة.",
+    foundationalEyebrow: "مشاريع تأسيسية",
+    roleContributionLabel: "دوري في المشروع",
     roleLabel: "الدور",
     stackLabel: "التقنيات المستخدمة",
-    readCaseStudy: "اقرأ دراسة الحالة",
-    caseStudyShort: "دراسة الحالة",
-    liveApp: "التطبيق المباشر",
+    readCaseStudy: "تفاصيل المشروع",
+    caseStudyShort: "التفاصيل",
+    liveApp: "معاينة الموقع",
     github: "GitHub",
     sourceCode: "الكود المصدري",
   },
   skills: {
-    eyebrow: "02 / القدرات التقنية",
-    title: "الأدوات والتقنيات الهندسية",
+    eyebrow: "02 / المهارات التقنية",
+    title: "الأدوات التي أعمل بها يوميا",
     intro:
-      "يرتكز عملي على هندسة الأنظمة الخلفية باستخدام C# و ASP.NET Core، وتصميم قواعد البيانات في PostgreSQL و SQL Server، وبناء واجهات React آمنة بالأنواع.",
+      "نقطة قوتي الأساسية في الـ Backend باستخدام C# و ASP.NET Core وقواعد البيانات مثل PostgreSQL و SQL Server، وأبني الواجهات الأمامية بـ React و TypeScript.",
     allTab: "الكل",
-    filterAriaLabel: "تصفية المهارات التقنية",
+    filterAriaLabel: "تصفية المهارات حسب المجال",
     categories: [
       {
         index: "01",
         title: "Backend",
-        summary: "تصميم الـ APIs ومنطق الأعمال والمصادقة وهيكلة الخوادم القابلة للصيانة.",
+        summary: "بناء الـ APIs ومنطق النظام والصلاحيات وهيكلة خوادم نظيفة يسهل تطويرها.",
         items: [
           "C#",
           "ASP.NET Core",
@@ -1007,7 +1099,7 @@ const arContent: PortfolioCopy = {
       {
         index: "02",
         title: "Frontend",
-        summary: "بناء واجهات متجاوبة وآمنة بالأنواع ومتصلة بسلاسة مع خدمات الخلفية.",
+        summary: "واجهات ويب حديثة ومتجاوبة ومربوطة بشكل سليم مع خدمات الـ Backend.",
         items: [
           "React",
           "TypeScript",
@@ -1020,7 +1112,7 @@ const arContent: PortfolioCopy = {
       {
         index: "03",
         title: "Databases",
-        summary: "تصميم المخططات العلائقية وتحسين الاستعلامات وضمان سلامة البيانات.",
+        summary: "تصميم الجداول والعلاقات وضبط الفهارس وتحسين سرعة الاستعلامات.",
         items: [
           "PostgreSQL",
           "SQL Server",
@@ -1033,7 +1125,7 @@ const arContent: PortfolioCopy = {
       {
         index: "04",
         title: "Engineering",
-        summary: "مبادئ هندسة البرمجيات لبناء قواعد كود واضحة وطويلة العمر.",
+        summary: "الأسس الهندسية التي تضمن كودا مقروءا وقابلا للصيانة على المدى الطويل.",
         items: [
           "Object-Oriented Programming",
           "SOLID Principles",
@@ -1047,55 +1139,55 @@ const arContent: PortfolioCopy = {
   },
   about: {
     eyebrow: "03 / عني",
-    headline: "أهتم بكيف يصمد النظام عندما يعتمد عليه مستخدمون حقيقيون.",
+    headline: "المهم عندي ليس كتابة الكود فقط، بل أن يعمل النظام بثبات عندما يستخدمه الناس يوميا.",
     locationNote: "مقيم في السعودية · متاح للعمل عن بعد",
     paragraphs: [
-      "أنا محمد إبراهيم آدم، مطور برمجيات Full-Stack ذو خلفية قوية في هندسة الأنظمة الخلفية. أساس خبرتي في C# و ASP.NET Core و Entity Framework Core و SQL Server و PostgreSQL، حيث أركز على تصميم APIs واضحة ومخططات قواعد بيانات علائقية متينة وفصل صريح بين طبقات النظام.",
-      "مع الوقت توسعت إلى React و TypeScript و TanStack Query لأستطيع بناء المنتج كاملا من مخطط قاعدة البيانات حتى الشاشة التي يتفاعل معها المستخدم يوميا. العمل على الجانبين معا يجعل عقود الـ API أكثر دقة ويقلل الاحتكاك أثناء التطوير.",
-      "ركزت معظم أعمالي الأخيرة على برمجيات إدارية عملية، مثل نظام متابعة حضور الطلاب في مواظب، ومنصة الأنشطة والتقارير المدرسية في نشاط. أستمتع بتحويل العمليات اليدوية المتكررة إلى أنظمة واضحة يسهل الاعتماد عليها.",
+      "أنا محمد إبراهيم آدم، مطور برمجيات متكامل بدأت شغفي من عالم الـ Backend. خبرتي الأساسية في C# و ASP.NET Core و Entity Framework Core إلى جانب PostgreSQL و SQL Server، وأركز فيها على تصميم قواعد بيانات واضحة و APIs منظمة تحافظ على سلامة منطق العمل.",
+      "بعد ذلك توسعت إلى React و TypeScript و TanStack Query حتى أستطيع بناء المنتج بالكامل من قاعدة البيانات إلى شاشة المستخدم. هذا الفهم للجانبين يختصر الكثير من التعقيد ويجعل التكامل بين الواجهة والخلفية أمتن.",
+      "معظم أعمالي الأخيرة موجهة لاحتياجات إدارية حقيقية، مثل متابعة الحضور والغياب في مواظب، وتسهيل أعمال النشاط والتقارير المدرسية في نشاط. أستمتع بتحويل الإجراءات اليدوية المبعثرة إلى أدوات رقمية مرتبة ومريحة.",
     ],
     principles: [
       {
-        title: "نمذجة العمل الحقيقي أولا",
+        title: "افهم المشكلة قبل الكود",
         detail:
-          "البرمجيات الجيدة تبدأ بفهم المستخدمين والقيود والحالات الاستثنائية قبل تصميم الجداول أو المسارات.",
+          "أفضل الأنظمة تبدأ بفهم طريقة عمل الناس فعليا والحالات الاستثنائية قبل تصميم الجداول أو المسارات.",
       },
       {
-        title: "معمارية واضحة وسهلة القراءة",
+        title: "فصل واضح بين الطبقات",
         detail:
-          "الحدود الصريحة بين الواجهة و الـ API ومنطق الأعمال وقواعد البيانات تجعل الصيانة والتطوير أسهل بعد أشهر.",
+          "عندما تكون حدود الواجهة والـ API ومنطق العمل وقواعد البيانات واضحة، تصبح الصيانة والتوسع أسهل بكثير.",
       },
       {
-        title: "البساطة الموثوقة",
+        title: "بساطة مدروسة",
         detail:
-          "اختيار أدوات مجربة وأنواع صريحة واستعلامات مفهرسة أفضل من التعقيد غير الضروري.",
+          "أفضل استخدام أدوات مجربة وأنواع صريحة واستعلامات محسنة بدلا من التعقيد الذي لا يضيف قيمة حقيقية.",
       },
     ],
   },
   contact: {
     eyebrow: "04 / تواصل",
-    title: "لنناقش فرصة عمل أو مشروعا أو مشكلة تقنية.",
+    title: "عندك مشروع أو فرصة عمل أو نقاش تقني؟",
     intro:
-      "إذا كنت تبحث عن مطور Backend أو Full-Stack، أو ترغب في مناقشة أحد الأنظمة المعروضة أعلاه، فالبريد الإلكتروني هو أسرع وسيلة للتواصل.",
-    sendEmail: "إرسال بريد إلكتروني",
+      "إذا كنت تبحث عن مطور Backend أو Full-Stack، أو حاب تستفسر عن أي من المشاريع المعروضة، يسعدني تواصلك عبر البريد الإلكتروني.",
+    sendEmail: "راسلني عبر البريد",
     copyEmail: "نسخ البريد",
     emailCopied: "تم النسخ",
-    copiedAnnouncement: "تم نسخ عنوان البريد الإلكتروني إلى الحافظة.",
+    copiedAnnouncement: "تم نسخ البريد الإلكتروني بنجاح.",
     downloadCv: "تحميل السيرة الذاتية",
     emailLabel: "البريد الإلكتروني",
     githubLabel: "GitHub",
     linkedinLabel: "LinkedIn",
-    phoneLabel: "الهاتف / واتساب",
+    phoneLabel: "الجوال / واتساب",
     locationLabel: "الموقع",
-    locationValue: "المملكة العربية السعودية (متاح عن بعد)",
+    locationValue: "السعودية (متاح عن بعد)",
     whatsapp: "واتساب",
   },
   footer: {
-    copyright: "محمد إبراهيم آدم. مبني باستخدام React و TypeScript و Motion.",
+    copyright: "محمد إبراهيم آدم · مبني بـ React و TypeScript و Motion.",
     github: "GitHub",
     linkedin: "LinkedIn",
     email: "البريد",
-    backToTop: "العودة للأعلى",
+    backToTop: "للأعلى",
   },
   caseStudy: {
     skipToContent: "انتقل إلى محتوى دراسة الحالة",
@@ -1179,6 +1271,32 @@ const arContent: PortfolioCopy = {
         "TypeScript",
         "TanStack Query",
       ],
+      image: "/Images/mowathib-landing.jpg",
+      imageAlt: "Mowathib landing page with live interactive attendance preview",
+      imageWidth: 1920,
+      imageHeight: 1080,
+      gallery: [
+        {
+          src: "/Images/mowathib-landing.jpg",
+          alt: "Mowathib landing page showcasing real-time school attendance management",
+          caption: "Landing Page",
+        },
+        {
+          src: "/Images/mowathib-dashboard.png",
+          alt: "Mowathib live monitoring dashboard with class pulse heatmap and daily attendance rate",
+          caption: "Live Monitoring Dashboard",
+        },
+        {
+          src: "/Images/mowathib-reports.jpg",
+          alt: "Mowathib reports and analytics center with weekly discipline trends and absence breakdowns",
+          caption: "Reports & Analytics Center",
+        },
+        {
+          src: "/Images/mowathib-years.png",
+          alt: "Mowathib academic years and 18-week schedule management view",
+          caption: "Academic Years & Weeks",
+        },
+      ],
       diagramKey: "mowathib",
       caseStudy: {
         problem: [
@@ -1258,9 +1376,23 @@ const arContent: PortfolioCopy = {
         results: [
           "دمج إدارة الطلاب والقيود ورصد الحضور ومراجعة السجل والتقارير في منصة واحدة منظمة.",
           "بناء قاعدة كود قابلة للصيانة بعقود TypeScript صارمة في العميل وخدمات ASP.NET Core متصلة بـ PostgreSQL.",
+          "تكريم رسمي بشهادة شكر وتقدير من إدارة مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية، موقعة من مدير المدرسة الأستاذ مساعد بن مبشر الشهري ومختومة بالختم الرسمي للمدرسة.",
         ],
+        traction: {
+          metrics: [
+            { value: "1448هـ", label: "شهادة شكر وتقدير", detail: "تقديرا لمبادرة تطوير نظام مواظب" },
+            { value: "موثّقة", label: "توقيع وختم رسمي", detail: "مدرسة الأمير عبد المجيد الثانوية" },
+          ],
+          proofImages: [
+            {
+              src: "/Images/mowathib-certificate.jpg",
+              alt: "شهادة شكر وتقدير رسمية لتطوير نظام مواظب موقعة من مدير مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية ومختومة بالختم الرسمي",
+              caption: "شهادة شكر وتقدير رسمية (مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية، موقعة ومختومة)",
+            },
+          ],
+        },
         honestyNote:
-          "مواظب منصة خاصة نشطة، لذا لا تتوفر هنا روابط نشر عامة أو مستودع كود أو لقطات من بيئة الإنتاج.",
+          "مواظب منصة خاصة نشطة، لذا فإن رابط النشر المباشر ومستودع الكود غير متاحين للعامة.",
       },
     },
     {
@@ -1288,10 +1420,32 @@ const arContent: PortfolioCopy = {
         "PDF Generation",
       ],
       liveUrl: "https://nashat-seven.vercel.app/",
-      image: "/Images/nashat.png",
+      image: "/Images/nashat-landing.png",
       imageAlt: "واجهة منصة نشاط لإعداد المحتوى والتقارير المدرسية",
       imageWidth: 1920,
       imageHeight: 1080,
+      gallery: [
+        {
+          src: "/Images/nashat-landing.png",
+          alt: "الصفحة الرئيسية لمنصة نشاط لإعداد المحتوى والتقارير المدرسية",
+          caption: "الصفحة الرئيسية",
+        },
+        {
+          src: "/Images/nashat-assistant.png",
+          alt: "مساحة عمل المساعد الذكي لتوليد التقارير والإذاعات المدرسية",
+          caption: "المساعد الذكي",
+        },
+        {
+          src: "/Images/nashat-reports.jpg",
+          alt: "مكتبة تقارير النشاط الطلابي والمدرسي في منصة نشاط",
+          caption: "مكتبة التقارير",
+        },
+        {
+          src: "/Images/nashat-broadcasts.jpg",
+          alt: "مكتبة الإذاعات المدرسية المصنفة حسب المرحلة الدراسية",
+          caption: "مكتبة الإذاعات",
+        },
+      ],
       diagramKey: "nashat",
       caseStudy: {
         problem: [
@@ -1355,8 +1509,29 @@ const arContent: PortfolioCopy = {
         ],
         results: [
           "تم نشر المنصة مباشرة على nashat-seven.vercel.app لأعمال الأنشطة والتقارير المدرسية.",
-          "جمع التخطيط ومكتبة الإذاعات والصياغة المساعدة وتصدير PDF في أداة ويب واحدة متكاملة.",
+          "وصلت المنصة إلى أكثر من 4,500 مستخدم، من بينهم 3,009 زائر و 11,191 مشاهدة صفحة في الشهر الأول فقط (1.3K زائر لصفحة /generator و 1.2K للرئيسية و 1K لصفحة /reports).",
+          "شاركها حساب تعليمي على منصة X (@HsM0help) بشكل عضوي وحقق المنشور 11.3K مشاهدة و 155 إعجابا و 61 حفظا (Bookmark) و 29 إعادة نشر.",
         ],
+        traction: {
+          metrics: [
+            { value: "4,500+", label: "إجمالي المستخدمين", detail: "3,009 في الشهر الأول فقط" },
+            { value: "11,191", label: "مشاهدة صفحة", detail: "الشهر الأول (Vercel Analytics)" },
+            { value: "11.3K", label: "مشاهدة على X", detail: "مشاركة عضوية من @HsM0help" },
+            { value: "155 / 61", label: "إعجاب / حفظ", detail: "29 إعادة نشر على X" },
+          ],
+          proofImages: [
+            {
+              src: "/Images/nashat-analytics.jpg",
+              alt: "إحصائيات Vercel Analytics لمنصة نشاط تظهر 3,009 زائر و 11,191 مشاهدة صفحة خلال 30 يوما",
+              caption: "إحصائيات Vercel Analytics (3,009 زائر، 11,191 مشاهدة صفحة خلال 30 يوما)",
+            },
+            {
+              src: "/Images/nashat-x-proof.png",
+              alt: "منشور على منصة X من حساب @HsM0help يشارك منصة نشاط مع 11.3K مشاهدة و 155 إعجابا و 61 حفظا",
+              caption: "مشاركة عضوية على منصة X من @HsM0help (155 إعجابا، 61 حفظا، 11.3K مشاهدة)",
+            },
+          ],
+        },
         honestyNote: "التطبيق منشور للعامة، بينما مستودع الكود المصدري خاص.",
       },
     },
