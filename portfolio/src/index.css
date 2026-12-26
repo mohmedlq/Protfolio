@@ -1,162 +1,213 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-border: hsl(var(--border));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+  --font-display: "Manrope", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-olive: var(--olive);
+  --color-olive-hover: var(--olive-hover);
+  --color-olive-tint: var(--olive-tint);
+  --color-bronze: var(--bronze);
+  --color-bronze-line: var(--bronze-line);
+  --color-bronze-tint: var(--bronze-tint);
+}
 
-  --color-card: hsl(var(--card));
+:root {
+  --paper: #f7f4ec;
+  --surface: #fffdf9;
+  --surface-subtle: #efece3;
+  --ink: #1f241e;
+  --ink-secondary: #525951;
+  --ink-muted: #666d64;
+  --line: #e4dfd3;
+  --line-strong: #cec7b6;
+  --olive: #495e45;
+  --olive-hover: #3b4d38;
+  --olive-tint: #e9efe6;
+  --bronze: #946b3e;
+  --bronze-line: #b58a58;
+  --bronze-tint: #f6efe2;
+  --on-olive: #ffffff;
+  --on-ink: #ffffff;
+  --spotlight: rgba(181, 138, 88, 0.13);
+  --schematic-bg: #f3efe6;
+  --header-bg: rgba(247, 244, 236, 0.92);
+  --header-bg-top: rgba(247, 244, 236, 0.85);
+}
 
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.7s ease-out forwards;
-  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.2s forwards;
-  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.4s forwards;
-  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.6s forwards;
-  --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
-  --animate-meteor: meteor 5s linear infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes pulse-subtle {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes meteor {
-    0% {
-      transform: rotate(215deg) translateX(0);
-      opacity: 1;
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: rotate(215deg) translateX(-500px);
-      opacity: 0;
-    }
-  }
+.dark {
+  --paper: #141714;
+  --surface: #1b201b;
+  --surface-subtle: #232922;
+  --ink: #eceee8;
+  --ink-secondary: #b7beb3;
+  --ink-muted: #9aa296;
+  --line: #2d342b;
+  --line-strong: #414a3e;
+  --olive: #8ea984;
+  --olive-hover: #a2bc98;
+  --olive-tint: #232e21;
+  --bronze: #d2aa77;
+  --bronze-line: #b9905c;
+  --bronze-tint: #2a241b;
+  --on-olive: #141a13;
+  --on-ink: #141714;
+  --spotlight: rgba(210, 170, 119, 0.12);
+  --schematic-bg: #171c17;
+  --header-bg: rgba(20, 23, 20, 0.92);
+  --header-bg-top: rgba(20, 23, 20, 0.86);
 }
 
 @layer base {
-  :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-
-    --primary: 250 47% 60%;
-    --primary-foreground: 210 40% 98%;
-
-    --border: 214 32% 91%;
-  }
-
-  .dark {
-    --background: 222 47% 4%;
-    --foreground: 213 31% 91%;
-
-    --card: 222 47% 8%;
-
-    --primary: 250 65% 65%;
-    --primary-foreground: 213 31% 91%;
-
-    --border: 217 33% 20%;
-  }
-
-  * {
-    @apply border-border;
-  }
-
   html {
-    @apply scroll-smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html[lang="ar"] {
+    font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    font-family: "IBM Plex Sans Arabic", "Manrope", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    letter-spacing: -0.024em;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: var(--olive-tint);
+    color: var(--ink);
   }
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
+.hero-sunlight {
+  background: radial-gradient(
+    80% 65% at 15% 0%,
+    rgba(181, 138, 88, 0.12) 0%,
+    rgba(73, 94, 69, 0.05) 45%,
+    rgba(247, 244, 236, 0) 100%
+  );
+}
 
-  @media (width >= 640px) {
-    max-width: 640px;
+.dark .hero-sunlight {
+  background: radial-gradient(
+    80% 65% at 15% 0%,
+    rgba(210, 170, 119, 0.09) 0%,
+    rgba(142, 169, 132, 0.06) 45%,
+    rgba(20, 23, 20, 0) 100%
+  );
+}
+
+.contact-warmth {
+  background: radial-gradient(
+    70% 80% at 85% 20%,
+    rgba(181, 138, 88, 0.09) 0%,
+    rgba(255, 253, 249, 0) 75%
+  );
+}
+
+.dark .contact-warmth {
+  background: radial-gradient(
+    70% 80% at 85% 20%,
+    rgba(210, 170, 119, 0.07) 0%,
+    rgba(27, 32, 27, 0) 75%
+  );
+}
+
+/* Subtle tactile grain overlay for warm editorial paper/stone depth */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: radial-gradient(currentColor 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+.dark .paper-grain::before {
+  opacity: 0.03;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  @media (width >= 768px) {
-    max-width: 768px;
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  @media (width >= 1024px) {
-    max-width: 1024px;
-  }
-  @media (width >= 1280px) {
-    max-width: 1280px;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
-  }
-}
-
-@utility text-glow {
-  @apply relative;
-  text-shadow: 0 0 10px rgba(167, 139, 250, 0.5);
-}
-
-@utility card-hover {
-  @apply transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg;
-}
-
-@utility gradient-border {
-  @apply relative rounded-md;
-  background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
-  background-clip: padding-box;
-  border: 1px solid transparent;
-}
-
-@utility cosmic-button {
-  @apply px-6 py-2 rounded-full bg-primary text-primary-foreground font-medium 
-         transition-all duration-300 hover:shadow-[0_0_10px_rgba(139,92,246,0.5)]
-         hover:scale-105 active:scale-95;
-}
-
-@utility star {
-  @apply absolute rounded-full bg-white;
-  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.4);
-}
-
-@keyframes meteor { 0% { transform: translate3d(0, 0, 0) rotate(40deg); opacity: 0; } 8% { opacity: 1; } 65% { opacity: 0.9; } 100% { transform: translate3d(-450px, 450px, 0) rotate(40deg); opacity: 0; } }
-.animate-meteor {
-  animation: meteor 3s linear infinite;
-  will-change: transform, opacity;
-}
-#root {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
-  text-align: center;
 }
