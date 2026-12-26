@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { usePreferences } from "../../context/PreferencesContext";
 import { CONTACTS, getPortfolioContent } from "../../data/portfolioContent";
-import cvFileUrl from "../../data/MohamedIssa_CV.pdf";
+import cvFileUrl from "../../data/Mohamed_Issa_Resume_2026-11-30.pdf";
 
 type PaletteItem = {
   id: string;
@@ -122,7 +122,7 @@ export default function CommandPalette({ open, onClose }: CommandPaletteProps) {
         action: () => {
           const link = document.createElement("a");
           link.href = cvFileUrl;
-          link.download = "Mohamed_Ebrahim_Adam_CV.pdf";
+          link.download = "Mohamed_Issa_Resume_2026-11-30.pdf";
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);

@@ -5,7 +5,7 @@ import { usePreferences } from "../../context/PreferencesContext";
 import { CONTACTS, getPortfolioContent } from "../../data/portfolioContent";
 import { Magnetic, Reveal } from "../Motion/Primitives";
 import { GithubIcon, LinkedinIcon } from "./Icons";
-import cvFileUrl from "../../data/MohamedIssa_CV.pdf";
+import cvFileUrl from "../../data/Mohamed_Issa_Resume_2026-11-30.pdf";
 
 export default function ContactSection() {
   const { lang } = usePreferences();
@@ -86,7 +86,7 @@ export default function ContactSection() {
 
                 <a
                   href={cvFileUrl}
-                  download="Mohamed_Ebrahim_Adam_CV.pdf"
+                  download="Mohamed_Issa_Resume_2026-11-30.pdf"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-[var(--color-ink-secondary)] transition-colors hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]"
                 >
                   <Download size={15} aria-hidden="true" />

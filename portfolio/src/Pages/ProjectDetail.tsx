@@ -459,7 +459,18 @@ export default function ProjectDetail() {
                               />
                             </div>
                             <figcaption className="border-t border-[var(--color-line)] px-4 py-2.5 font-mono text-[11px] text-[var(--color-ink-secondary)]">
-                              {proof.caption}
+                              <span>{proof.caption}</span>
+                              {proof.link && (
+                                <a
+                                  href={proof.link.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="mt-1.5 flex items-center gap-1 text-[var(--color-ink)] underline underline-offset-4 transition-opacity hover:opacity-75"
+                                >
+                                  {proof.link.label}
+                                  <ArrowUpRight className="h-3 w-3" />
+                                </a>
+                              )}
                             </figcaption>
                           </figure>
                         ))}

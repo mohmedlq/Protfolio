@@ -58,7 +58,12 @@ export type Project = {
     honestyNote?: string;
     traction?: {
       metrics: { value: string; label: string; detail: string }[];
-      proofImages: { src: string; alt: string; caption: string }[];
+      proofImages: {
+        src: string;
+        alt: string;
+        caption: string;
+        link?: { label: string; url: string };
+      }[];
     };
   };
 };
@@ -802,6 +807,10 @@ const enContent: PortfolioCopy = {
               src: "/Images/nashat-x-proof.png",
               alt: "X post by @HsM0help sharing Nashat with 11.3K views, 155 likes, 61 bookmarks, and 29 reposts",
               caption: "Organic share on X by @HsM0help (155 likes, 61 bookmarks, 11.3K views)",
+              link: {
+                label: "View post on X",
+                url: "https://x.com/HsM0help/status/2110658711861481637",
+              },
             },
           ],
         },
@@ -1529,6 +1538,10 @@ const arContent: PortfolioCopy = {
               src: "/Images/nashat-x-proof.png",
               alt: "منشور على منصة X من حساب @HsM0help يشارك منصة نشاط مع 11.3K مشاهدة و 155 إعجابا و 61 حفظا",
               caption: "مشاركة عضوية على منصة X من @HsM0help (155 إعجابا، 61 حفظا، 11.3K مشاهدة)",
+              link: {
+                label: "عرض المنشور على X",
+                url: "https://x.com/HsM0help/status/2110658711861481637",
+              },
             },
           ],
         },
