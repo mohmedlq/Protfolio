@@ -7,7 +7,6 @@ import {
   TextReveal,
   TiltCard,
 } from "../Motion/Primitives";
-import LiveClock from "./LiveClock";
 import { GithubIcon } from "./Icons";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];

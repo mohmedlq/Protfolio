@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight,ArrowUpRight ,ExternalLink } from "lucide-react";
 import NavBar from "../Components/Portfolio/NavBar";
 import Footer from "../Components/Portfolio/Footer";
 import ArchitectureDiagram from "../Components/Portfolio/ArchitectureDiagram";

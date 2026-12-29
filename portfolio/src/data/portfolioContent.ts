@@ -1,3 +1,4 @@
+
 import type { Language } from "../context/PreferencesContext";
 
 export type NavItem = {
@@ -46,7 +47,7 @@ export type Project = {
     alt: string;
     caption: string;
   }[];
-  diagramKey?: "mowathib" | "nashat" | "training-center" | "dvld";
+    diagramKey?: "mowathib" | "nashat" | "dvld";
   caseStudy: {
     problem: string[];
     solution: string[];
@@ -249,7 +250,7 @@ export type PortfolioCopy = {
     dvldTitle: string;
   };
   projects: Project[];
-  additionalWork: AdditionalWorkItem[];
+  additionalWork?: AdditionalWorkItem[];
 };
 
 export const CONTACTS = {
@@ -304,39 +305,38 @@ const enContent: PortfolioCopy = {
   },
   hero: {
     eyebrow: "Mohamed Ebrahim Adam · Full-Stack Developer",
-    headline: "I build practical software that solves real-world problems.",
+    headline: "I build software that makes everyday work simpler.",
     highlightWords: ["practical", "software"],
     bodyPrefix: "Full-stack developer focused on ",
     bodyStack: "ASP.NET Core, C#, React, and TypeScript",
     bodySuffix:
-      ". I design structured backends, relational databases, and clear web interfaces for operational tools people actually use, from school attendance systems to activity reporting platforms.",
+      ". My work spans backend services, relational databases, and clear web interfaces. I focus on useful products that support real workflows, including school attendance and activity management.",
     ctaPrimary: "Explore My Work",
     ctaSecondary: "Get In Touch",
     ctaGithub: "View GitHub",
     cardHeader: "ENGINEERING PROFILE",
-    remoteReady: "Remote Ready",
+    remoteReady: "Available for Remote Work",
     localTimeLabel: "RIYADH TIME",
     primaryStackLabel: "PRIMARY STACK",
     primaryStackValue: "ASP.NET Core, C#, EF Core, PostgreSQL, React, TypeScript",
     focusLabel: "ENGINEERING FOCUS",
     focusValue:
-      "Backend architecture, relational data modeling, REST APIs, and full-stack product delivery.",
+      "Backend development, relational database design, REST APIs, and full-stack application development.",
     recentLabel: "RECENT PLATFORMS",
     recentValue: "Mowathib (Attendance) & Nashat (School Activities)",
     locationLabel: "LOCATION",
     locationValue: "Saudi Arabia (Available Remote)",
-    shortcutTip: "Press Ctrl+K anywhere to jump quickly or switch theme.",
+    shortcutTip: "Use Ctrl+K to move between sections or change the theme.",
   },
   work: {
     eyebrow: "01 / SELECTED WORK",
-    title: "Featured Systems & Products",
+    title: "Selected Projects",
     intro:
-      "Real operational tools and backend systems built around concrete workflows, clear data models, and maintainable architecture.",
-    additionalEyebrow: "BACKEND & DESKTOP SYSTEMS",
-    additionalTitle: "Additional Completed Projects",
-    additionalIntro:
-      "Completed open-source systems focused on layered architecture, relational databases, and strict domain rules.",
-    foundationalEyebrow: "FOUNDATIONAL ENGINEERING",
+      "A selection of software built to support real workflows, with an emphasis on clear data models and maintainable code.",
+    additionalEyebrow: "",
+    additionalTitle: "",
+    additionalIntro: "",
+    foundationalEyebrow: "",
     roleContributionLabel: "ROLE & CONTRIBUTION",
     roleLabel: "Role",
     stackLabel: "TECHNOLOGY STACK",
@@ -350,7 +350,7 @@ const enContent: PortfolioCopy = {
     eyebrow: "02 / TECHNICAL CAPABILITIES",
     title: "Tools & Engineering Stack",
     intro:
-      "My work centers on backend architecture with C# and ASP.NET Core, relational data design in PostgreSQL and SQL Server, and type-safe React frontends.",
+      "I mainly work with C# and ASP.NET Core on the backend, PostgreSQL and SQL Server for relational data, and React with TypeScript for the frontend.",
     allTab: "All",
     filterAriaLabel: "Filter technical capabilities",
     categories: [
@@ -358,7 +358,7 @@ const enContent: PortfolioCopy = {
         index: "01",
         title: "Backend",
         summary:
-          "Designing APIs, business logic, authentication, and maintainable server architectures.",
+          "Building APIs, implementing business rules and authorization, and structuring maintainable backend services.",
         items: [
           "C#",
           "ASP.NET Core",
@@ -373,7 +373,7 @@ const enContent: PortfolioCopy = {
         index: "02",
         title: "Frontend",
         summary:
-          "Building responsive, type-safe interfaces connected cleanly to backend services.",
+          "Creating responsive interfaces with clear, reliable connections to backend services.",
         items: [
           "React",
           "TypeScript",
@@ -387,7 +387,7 @@ const enContent: PortfolioCopy = {
         index: "03",
         title: "Databases",
         summary:
-          "Relational schema modeling, query optimization, and reliable data integrity.",
+          "Designing relational schemas, improving query performance, and maintaining data integrity.",
         items: [
           "PostgreSQL",
           "SQL Server",
@@ -401,7 +401,7 @@ const enContent: PortfolioCopy = {
         index: "04",
         title: "Engineering",
         summary:
-          "Foundational software design practices for readable, long-lived codebases.",
+          "Applying software design principles to keep code understandable and easier to maintain.",
         items: [
           "Object-Oriented Programming",
           "SOLID Principles",
@@ -415,36 +415,36 @@ const enContent: PortfolioCopy = {
   },
   about: {
     eyebrow: "03 / ABOUT",
-    headline: "I care about how software holds up once real people rely on it.",
-    locationNote: "BASED IN SAUDI ARABIA · AVAILABLE FOR REMOTE ROLES",
+    headline: "I focus on building software people can rely on in their day-to-day work.",
+    locationNote: "BASED IN SAUDI ARABIA · OPEN TO REMOTE OPPORTUNITIES",
     paragraphs: [
-      "I am Mohamed Ebrahim Adam, a full-stack developer with a strong foundation in backend engineering. My core background is in C#, ASP.NET Core, Entity Framework Core, SQL Server, and PostgreSQL, where I focus on designing clean APIs, sound relational schemas, and clear domain boundaries.",
-      "Over time, I expanded into React, TypeScript, and TanStack Query so I can carry a product from database schema all the way to the screen a user interacts with every day. Working across both sides makes API contracts tighter and avoids unnecessary handoff friction.",
-      "Most of my recent work has focused on practical administrative software, including school attendance tracking in Mowathib and school activity reporting in Nashat. I enjoy taking messy manual processes, modeling the underlying rules accurately, and turning them into dependable tools.",
+      "I am Mohamed Ebrahim Adam, a full-stack developer with a backend-focused background. I work mainly with C#, ASP.NET Core, Entity Framework Core, SQL Server, and PostgreSQL, building APIs and relational data models that reflect the rules of the systems they support.",
+      "I later added React, TypeScript, and TanStack Query to my toolkit so I could build across the full application, from the database to the interface. Working on both sides helps me design clearer API contracts and resolve integration issues early.",
+      "Recently, I have been building software for school administration: Mowathib for attendance management and Nashat for school activities and reporting. I like understanding how a process works, identifying what can be improved, and turning it into a tool that people can use reliably.",
     ],
     principles: [
       {
-        title: "Model the real workflow first",
+        title: "Understand the workflow first",
         detail:
-          "Good software starts by understanding the actual people, constraints, and edge cases before choosing tables or endpoints.",
+          "Before designing tables or endpoints, I try to understand who will use the system, how the work is done, and which exceptions the software must handle.",
       },
       {
-        title: "Keep architecture legible",
+        title: "Keep the architecture clear",
         detail:
-          "Clear boundaries between UI, API contracts, domain logic, and persistence make systems easier to debug and extend months later.",
+          "Separating the interface, API contracts, business logic, and data access makes the codebase easier to understand, debug, and extend.",
       },
       {
-        title: "Prefer dependable simplicity",
+        title: "Choose simplicity that works",
         detail:
-          "Choose proven tools, explicit types, and well-indexed relational queries over unnecessary abstraction.",
+          "I prefer well-understood tools, explicit types, and efficient queries over abstractions that add complexity without solving a real problem.",
       },
     ],
   },
   contact: {
     eyebrow: "04 / CONTACT",
-    title: "Let's discuss a role, project, or technical problem.",
+    title: "Have a role or project in mind? Let's talk.",
     intro:
-      "If you are hiring for a backend or full-stack role, or want to talk through one of the systems above, email is the fastest way to reach me.",
+      "For backend or full-stack opportunities, project enquiries, or technical discussions, email is the best way to reach me.",
     sendEmail: "Send an Email",
     copyEmail: "Copy Email",
     emailCopied: "Email Copied",
@@ -459,7 +459,7 @@ const enContent: PortfolioCopy = {
     whatsapp: "WhatsApp",
   },
   footer: {
-    copyright: "Mohamed Ebrahim Adam. Built with React, TypeScript, and Motion.",
+    copyright: "Mohamed Ebrahim Adam.",
     github: "GitHub",
     linkedin: "LinkedIn",
     email: "Email",
@@ -467,7 +467,7 @@ const enContent: PortfolioCopy = {
   },
   caseStudy: {
     skipToContent: "Skip to case study content",
-    backToWork: "Back to Selected Work",
+    backToWork: "Back to Projects",
     eyebrowPrefix: "CASE STUDY",
     openLiveApp: "Open Live App",
     viewRepository: "View Repository",
@@ -486,24 +486,24 @@ const enContent: PortfolioCopy = {
     problemEyebrow: "01 / THE PROBLEM",
     problemTitle: "Operational Context",
     solutionEyebrow: "02 / THE SOLUTION",
-    solutionTitle: "What Was Built",
+    solutionTitle: "The Implementation",
     myContribution: "MY CONTRIBUTION",
     architectureEyebrow: "03 / ARCHITECTURE",
     architectureTitle: "System Structure",
     decisionsEyebrow: "04 / TECHNICAL DECISIONS",
     decisionsTitle: "Key Technology Choices",
     challengesEyebrow: "05 / ENGINEERING CHALLENGES",
-    challengesTitle: "Problems Solved in Implementation",
+    challengesTitle: "Implementation Challenges",
     challengePrefix: "CHALLENGE",
     resultsEyebrow: "06 / SCOPE & OUTCOMES",
-    resultsTitle: "Verified Outcomes",
+    resultsTitle: "Results",
     noteLabel: "NOTE:",
     allProjects: "All Projects",
     nextCaseStudy: "NEXT CASE STUDY",
     notFoundCode: "404",
     notFoundTitle: "Project case study not found.",
     notFoundBody:
-      "The project link you followed does not match any case study in this portfolio.",
+      "This project page could not be found. It may have been moved or removed.",
     returnToWork: "Return to Selected Work",
   },
   notFound: {
@@ -520,7 +520,7 @@ const enContent: PortfolioCopy = {
     mowathibBadge: "4-LAYER ARCHITECTURE",
     mowathibCaption: "Architecture schematic (private school deployment)",
     nashatTitle: "NASHAT WORKFLOW PIPELINE",
-    trainingTitle: "TRAINING CENTER 3-TIER ARCHITECTURE",
+    trainingTitle: "",
     dvldTitle: "DVLD 3-TIER DESKTOP ARCHITECTURE",
   },
   projects: [
@@ -528,17 +528,17 @@ const enContent: PortfolioCopy = {
       slug: "mowathib",
       index: "01",
       name: "Mowathib",
-      subtitle: "School Attendance Management Platform",
+      subtitle: "School Attendance Management System",
       category: "Full-Stack Web Platform",
       featured: true,
       status: "Active Product",
       role: "Full-Stack Developer",
       contributionScope:
-        "Backend architecture, relational database modeling and query optimization, role-based access control, and React frontend workflows.",
+        "Backend design, relational data modeling, query optimization, role-based permissions, and the React frontend.",
       oneLine:
-        "Operational school attendance platform covering daily tracking, enrollments, role-based access, history, and reporting.",
+        "A school attendance system for daily records, student enrollments, role-based access, attendance history, and reports.",
       summary:
-        "Built around real school administrative workflows rather than a generic CRUD demo. Mowathib organizes student enrollments, daily attendance recording, role-scoped permissions, longitudinal attendance history, and structured reports on top of an optimized ASP.NET Core and PostgreSQL backend.",
+        "Mowathib was developed for the day-to-day work of school staff. It brings student records, class enrollments, daily attendance, role-based permissions, and attendance reports into one platform, backed by an ASP.NET Core API and PostgreSQL database.",
       tech: [
         "ASP.NET Core",
         "C#",
@@ -549,49 +549,49 @@ const enContent: PortfolioCopy = {
         "TanStack Query",
       ],
       image: "/Images/mowathib-landing.jpg",
-      imageAlt: "Mowathib landing page with live interactive attendance preview",
+      imageAlt: "Mowathib homepage with an interactive attendance preview",
       imageWidth: 1920,
       imageHeight: 1080,
       gallery: [
         {
           src: "/Images/mowathib-landing.jpg",
-          alt: "Mowathib landing page showcasing real-time school attendance management",
-          caption: "Landing Page",
+          alt: "Mowathib homepage for managing school attendance",
+          caption: "Homepage",
         },
         {
           src: "/Images/mowathib-dashboard.png",
-          alt: "Mowathib live monitoring dashboard with class pulse heatmap and daily attendance rate",
-          caption: "Live Monitoring Dashboard",
+          alt: "Mowathib dashboard showing class attendance and daily attendance rates",
+          caption: "Attendance Dashboard",
         },
         {
           src: "/Images/mowathib-reports.jpg",
-          alt: "Mowathib reports and analytics center with weekly discipline trends and absence breakdowns",
-          caption: "Reports & Analytics Center",
+          alt: "Mowathib reports showing attendance trends and absence summaries",
+          caption: "Reports and Analytics",
         },
         {
           src: "/Images/mowathib-years.png",
-          alt: "Mowathib academic years and 18-week schedule management view",
-          caption: "Academic Years & Weeks",
+          alt: "Mowathib academic year and 18-week schedule settings",
+          caption: "Academic Years and Weeks",
         },
       ],
       diagramKey: "mowathib",
       caseStudy: {
         problem: [
-          "Schools track daily attendance across multiple grades, classes, and academic periods, yet many still rely on disconnected spreadsheets or paper sheets. That makes it slow to audit attendance history, verify student enrollment status, or prepare timely reports for administration.",
-          "Any reliable platform for this workflow has to enforce strict boundaries between user roles while keeping daily attendance entry fast and dependable.",
+          "Schools need to track attendance across grades, classes, and academic periods. When records are spread across spreadsheets and paper forms, checking a student's history, confirming enrollment, and preparing reports can take more time than necessary.",
+          "The system also needs clear access rules: each staff member should only be able to view or change the information their role allows, without slowing down daily attendance entry.",
         ],
         solution: [
-          "Mowathib centralizes student records, class enrollments, and daily attendance sessions into one web application. Staff log in with role-appropriate permissions, record or review attendance by class and date, and consult attendance history without manual reconciliation.",
-          "On the frontend, React with TypeScript and TanStack Query manages server state, caching, and predictable data synchronization so staff can move between classes and reports smoothly.",
+          "Mowathib brings student records, class enrollments, and daily attendance into one web application. Staff can record or review attendance by class and date, then look up a student's history without matching information across separate files.",
+          "The React and TypeScript frontend uses TanStack Query to fetch and cache server data, keeping attendance screens and reports in sync as staff move between classes.",
         ],
         architectureIntro:
-          "The system is structured as a decoupled client-server architecture with clear separation between presentation, API contracts, domain logic, and relational persistence.",
+          "Mowathib uses a client-server architecture. The frontend, API, business rules, and database each have a defined responsibility, making the system easier to maintain and extend.",
         architectureLayers: [
           {
             layer: "Client Application",
             components: ["React", "TypeScript", "TanStack Query"],
             responsibility:
-              "Role-aware views for attendance entry, student and enrollment management, history lookup, and server-state caching.",
+              "Provides role-specific screens for recording attendance, managing students and enrollments, viewing attendance history, and caching server data.",
           },
           {
             layer: "API & Access Layer",
@@ -601,92 +601,92 @@ const enContent: PortfolioCopy = {
               "REST Endpoints",
             ],
             responsibility:
-              "Request validation, authentication, role-scoped authorization policies, and structured response contracts.",
+              "Validates incoming requests, handles authentication, applies role-based access rules, and returns consistent API responses.",
           },
           {
             layer: "Domain & Data Access",
             components: ["C#", "Entity Framework Core", "Query Optimization"],
             responsibility:
-              "Enrollment and attendance business rules, targeted projections, and efficient relational queries.",
+              "Applies enrollment and attendance rules, selects only the data each operation needs, and executes efficient database queries.",
           },
           {
             layer: "Database",
             components: ["PostgreSQL", "Relational Schema", "Indexing"],
             responsibility:
-              "Normalized storage for students, enrollments, attendance records, and historical reporting queries.",
+              "Stores student, enrollment, and attendance data in relational tables, with indexes that support history and reporting queries.",
           },
         ],
         decisions: [
           {
             choice: "ASP.NET Core and C# for the backend",
             rationale:
-              "Strong static typing, mature dependency injection, and built-in authorization primitives make role-based workflows explicit and easier to maintain.",
+              "C# provides a clear type system, while ASP.NET Core includes dependency injection and authorization features that help keep role-based access rules explicit.",
           },
           {
             choice: "PostgreSQL with Entity Framework Core",
             rationale:
-              "Attendance and enrollment data are inherently relational. PostgreSQL provides strong relational integrity and indexing support, while EF Core enables maintainable, strongly typed data access.",
+              "Attendance records are closely tied to students, classes, and enrollments. PostgreSQL supports these relationships and their constraints, while EF Core keeps data access strongly typed and maintainable.",
           },
           {
             choice: "React, TypeScript, and TanStack Query on the frontend",
             rationale:
-              "Separating server state from local UI state reduces stale data bugs across attendance views and keeps data fetching declarative.",
+              "TanStack Query manages data fetched from the API separately from local interface state, making caching and refresh behavior easier to handle across attendance screens.",
           },
         ],
         challenges: [
           {
             title: "Modeling enrollment history alongside daily attendance",
             detail:
-              "Students can move classes or change enrollment status across terms. Keeping attendance tied to clean enrollment relationships ensures historical reports remain accurate without corrupting past records.",
+              "A student may change classes or enrollment status during the school year. Attendance records must remain linked to the correct enrollment so that reports still reflect the student's history at the time.",
           },
           {
             title: "Backend query performance for attendance history and reporting",
             detail:
-              "Attendance tables grow continuously over an academic year. Structuring queries with explicit projections and appropriate database access patterns avoids unnecessary data loading during reporting.",
+              "Attendance data grows throughout the year. Using focused projections and carefully designed queries prevents reports from loading entire records when they only need a few fields.",
           },
           {
             title: "Enforcing role boundaries consistently",
             detail:
-              "Different school staff need different levels of visibility and write access. Authorization rules are enforced at the API layer rather than relying only on hidden UI controls.",
+              "School staff have different responsibilities and access needs. The API checks permissions on each protected operation instead of relying on buttons being hidden in the interface.",
           },
         ],
         results: [
-          "Unified student management, enrollment tracking, attendance recording, history review, and reporting into a single structured platform.",
-          "Established a maintainable full-stack codebase with strict TypeScript contracts on the client and layered ASP.NET Core services backed by PostgreSQL.",
-          "Officially recognized with a Certificate of Appreciation from Prince Abdulmajeed bin Abdulaziz High School, signed by Principal Musaed bin Mubasher Al-Shehri and stamped with the school's official seal.",
+          "Brought student records, enrollments, daily attendance, attendance history, and reporting together in one platform.",
+          "Built a full-stack application with TypeScript on the client and an ASP.NET Core backend backed by PostgreSQL.",
+          "Received a Certificate of Appreciation from Prince Abdulmajeed bin Abdulaziz High School, signed by the principal and bearing the school's official stamp.",
         ],
         traction: {
           metrics: [
-            { value: "1448H", label: "Official Recognition", detail: "Certificate of Appreciation" },
-            { value: "Verified", label: "Principal & Seal", detail: "Prince Abdulmajeed High School" },
+            { value: "1448H", label: "School Recognition", detail: "Certificate of Appreciation" },
+            { value: "Verified", label: "Signed and Stamped", detail: "Prince Abdulmajeed High School" },
           ],
           proofImages: [
             {
               src: "/Images/mowathib-certificate.jpg",
-              alt: "Official Certificate of Appreciation for developing Mowathib, signed by the school principal and stamped with the school seal",
-              caption: "Official Certificate of Appreciation (Prince Abdulmajeed bin Abdulaziz High School, signed & sealed)",
+              alt: "Certificate of Appreciation for developing Mowathib, signed by the school principal and stamped by the school",
+              caption: "Certificate of Appreciation · Prince Abdulmajeed bin Abdulaziz High School",
             },
           ],
         },
         honestyNote:
-          "Mowathib is an active private platform. Live deployment URLs and source repository links are kept private.",
+          "Mowathib is an active school platform. Its deployment and source code are private, so public links are not available.",
       },
     },
     {
       slug: "nashat",
       index: "02",
       name: "Nashat",
-      subtitle: "School Activities and Reporting Platform",
+      subtitle: "School Activities and Reporting System",
       category: "Full-Stack Web Platform",
       featured: true,
       status: "Live Web Platform",
       role: "Full-Stack Developer",
       contributionScope:
-        "End-to-end full-stack implementation including REST API design, AI-assisted content drafting workflows, PDF output preparation, and React frontend.",
+        "Full-stack development, including the REST API, AI-assisted writing workflow, PDF generation, and React frontend.",
       oneLine:
-        "Web platform that helps schools plan activities, draft morning broadcasts and reports with AI assistance, and export print-ready PDFs.",
+        "A web app for planning school activities, preparing broadcasts and reports with AI assistance, and exporting print-ready PDFs.",
       summary:
-        "Created to remove repetitive manual formatting in school activity administration. Nashat brings activity planning, broadcast libraries, AI-assisted drafting, and print-ready PDF report generation into a single Arabic-first web workflow.",
+        "Nashat helps school activity coordinators spend less time formatting documents. It brings activity planning, a library of morning broadcasts, AI-assisted drafting, and PDF report generation into one Arabic-first workspace.",
       tech: [
         "ASP.NET Core",
         "React",
@@ -699,114 +699,114 @@ const enContent: PortfolioCopy = {
       liveUrl: "https://nashat-seven.vercel.app/",
       image: "/Images/nashat-landing.png",
       imageAlt:
-        "Nashat web application landing interface for school activity content and report generation",
+        "Nashat homepage for preparing school activity content and reports",
       imageWidth: 1920,
       imageHeight: 1080,
       gallery: [
         {
           src: "/Images/nashat-landing.png",
-          alt: "Nashat landing page for school activity content, broadcasts, and reports",
-          caption: "Landing Page",
+          alt: "Nashat homepage for school activities, broadcasts, and reports",
+          caption: "Homepage",
         },
         {
           src: "/Images/nashat-assistant.png",
-          alt: "Nashat AI-assisted content workspace with quick templates for reports and morning broadcasts",
-          caption: "AI Content Workspace",
+          alt: "Nashat writing workspace with templates for reports and morning broadcasts",
+          caption: "Writing Assistant",
         },
         {
           src: "/Images/nashat-reports.jpg",
-          alt: "Nashat school activity reports library with filterable national and school templates",
-          caption: "Reports Library",
+          alt: "Nashat library of school activity report templates",
+          caption: "Report Templates",
         },
         {
           src: "/Images/nashat-broadcasts.jpg",
-          alt: "Nashat morning broadcasts library organized by grade level",
-          caption: "Broadcasts Library",
+          alt: "Nashat morning broadcast library organized by school level",
+          caption: "Broadcast Library",
         },
       ],
       diagramKey: "nashat",
       caseStudy: {
         problem: [
-          "School activity coordinators spend hours every week drafting recurring morning broadcasts, documenting school events, and manually formatting reports for printing and submission.",
-          "The work is repetitive and fragmented across word processors, templates, and chat tools, making it hard to keep a consistent structure.",
+          "School activity coordinators often spend hours preparing morning broadcasts, documenting events, and formatting reports for printing or submission.",
+          "These tasks are usually spread across documents, templates, and messaging tools, so keeping everything organized and consistent takes extra effort.",
         ],
         solution: [
-          "Nashat consolidates school activity planning, a library of morning broadcasts, report generation, and an AI-assisted content helper into one dedicated platform.",
-          "Users can generate structured drafts, edit the text to match their school's exact context, and produce clean, print-ready PDF documents directly from the same workspace.",
+          "Nashat brings activity planning, a morning broadcast library, report preparation, and an AI-assisted writing tool into one workspace.",
+          "Users can start with a structured draft, adapt it to their school's needs, and export the finished document as a print-ready PDF without switching between tools.",
         ],
         architectureIntro:
-          "Nashat connects a responsive React and TypeScript web client to an ASP.NET Core REST API that coordinates content generation, activity templates, and document preparation.",
+          "The React and TypeScript frontend communicates with an ASP.NET Core REST API, which handles content requests, activity templates, and document preparation.",
         architectureLayers: [
           {
             layer: "Web Workspace",
             components: ["React", "TypeScript", "Tailwind CSS"],
             responsibility:
-              "Arabic RTL interface for browsing broadcast libraries, editing generated drafts, and previewing print-ready layouts.",
+              "Provides an Arabic right-to-left interface for browsing broadcasts, editing drafts, and reviewing documents before printing.",
           },
           {
             layer: "Application API",
             components: ["ASP.NET Core", "REST API"],
             responsibility:
-              "Handles activity content requests, validation, prompt structuring, and business logic for report workflows.",
+              "Processes content requests, validates input, structures AI prompts, and applies the rules used by report workflows.",
           },
           {
             layer: "AI & Document Pipeline",
             components: ["AI Content Integration", "PDF Generation"],
             responsibility:
-              "Assists staff in drafting school activities and reports, then formats the finalized content into printable PDF documents.",
+              "Helps prepare first drafts of activities and reports, then turns the reviewed content into printable PDF documents.",
           },
         ],
         decisions: [
           {
             choice: "Dedicated workflow UI instead of a generic chat box",
             rationale:
-              "School coordinators need predictable outputs (reports, broadcasts, activity outlines). Structured inputs and editable templates produce far more usable results than open-ended chat.",
+              "Coordinators usually need a specific document, not an open-ended conversation. Forms and templates guide the process and make the result easier to review and edit.",
           },
           {
             choice: "ASP.NET Core REST API paired with React and TypeScript",
             rationale:
-              "Keeps AI integration logic and validation cleanly encapsulated on the server while giving the browser a responsive editing and preview experience.",
+              "Keeps AI integration and validation on the server, while the frontend provides a responsive place to edit and preview the result.",
           },
           {
             choice: "Built-in print-ready PDF output",
             rationale:
-              "School documentation is routinely printed or archived officially. Treating PDF export as a first-class step removes the need to copy text back into external editors.",
+              "Since schools often print or archive these documents, PDF export is part of the workflow itself rather than a separate step in another editor.",
           },
         ],
         challenges: [
           {
             title: "Keeping AI-assisted drafts structured and editable",
             detail:
-              "Raw generated text rarely fits official school formats without cleanup. Structuring prompts around clear sections and allowing immediate inline editing keeps the user in full control of the final document.",
+              "An AI draft may not match a school's format on the first try. Clear sections and direct editing let the coordinator review the wording and make the final decisions.",
           },
           {
             title: "RTL typography and print layout consistency",
             detail:
-              "Arabic school reports require reliable right-to-left alignment and clean pagination when exported to PDF so printed output matches what the coordinator reviewed on screen.",
+              "Arabic documents need correct right-to-left layout, readable typography, and consistent page breaks so the PDF matches what the coordinator reviewed on screen.",
           },
         ],
         results: [
-          "Deployed live at nashat-seven.vercel.app for school activity content and report workflows.",
-          "Reached 4,500+ total users, including 3,009 visitors and 11,191 page views in the first month alone (1.3K visitors to /generator, 1.2K to /, and 1K to /reports).",
-          "Shared organically on X by @HsM0help (educational account for teachers), earning 11.3K views, 155 likes, 61 bookmarks, and 29 reposts.",
+          "Published at nashat-seven.vercel.app for school activity planning and report preparation.",
+          "Recorded more than 4,500 users overall. During the first month, Vercel Analytics recorded 3,009 visitors and 11,191 page views, including 1.3K visitors to /generator, 1.2K to the homepage, and 1K to /reports.",
+          "An education-focused account, @HsM0help, shared Nashat on X. The post received 11.3K views, 155 likes, 61 bookmarks, and 29 reposts.",
         ],
         traction: {
           metrics: [
-            { value: "4,500+", label: "Total Users", detail: "3,009 in the first month" },
-            { value: "11,191", label: "Page Views", detail: "First month (Vercel Analytics)" },
-            { value: "11.3K", label: "X Post Views", detail: "Organic share by @HsM0help" },
-            { value: "155 / 61", label: "Likes / Bookmarks", detail: "29 reposts on X" },
+            { value: "4,500+", label: "Total Users", detail: "Including 3,009 first-month visitors" },
+            { value: "11,191", label: "Page Views", detail: "First month · Vercel Analytics" },
+            { value: "11.3K", label: "X Post Views", detail: "Post shared by @HsM0help" },
+            { value: "155 / 61", label: "Likes / Bookmarks", detail: "29 reposts" },
           ],
           proofImages: [
             {
               src: "/Images/nashat-analytics.jpg",
-              alt: "Vercel Analytics showing 3,009 visitors and 11,191 page views in 30 days for nashat-seven.vercel.app",
-              caption: "Vercel Analytics (30-day period: 3,009 visitors, 11,191 page views)",
+              alt: "Vercel Analytics for Nashat showing 3,009 visitors and 11,191 page views over 30 days",
+              caption: "Vercel Analytics · 3,009 visitors and 11,191 page views in 30 days",
             },
             {
               src: "/Images/nashat-x-proof.png",
-              alt: "X post by @HsM0help sharing Nashat with 11.3K views, 155 likes, 61 bookmarks, and 29 reposts",
-              caption: "Organic share on X by @HsM0help (155 likes, 61 bookmarks, 11.3K views)",
+              alt: "X post by @HsM0help about Nashat, with 11.3K views, 155 likes, 61 bookmarks, and 29 reposts",
+              caption: "Nashat shared by @HsM0help on X · 11.3K views",
               link: {
                 label: "View post on X",
                 url: "https://x.com/HsM0help/status/2110658711861481637",
@@ -815,191 +815,195 @@ const enContent: PortfolioCopy = {
           ],
         },
         honestyNote:
-          "The application is deployed publicly, while the source repository remains private.",
-      },
-    },
-    {
-      slug: "training-center",
-      index: "03",
-      name: "Training Center Backend",
-      subtitle: "Course and Enrollment Management API",
-      category: "Backend API System",
-      featured: false,
-      status: "Completed Backend",
-      role: "Backend Developer",
-      contributionScope:
-        "Designed and implemented the complete REST API, 3-Tier Architecture, Entity Framework Core data layer, and SQL Server schema.",
-      oneLine:
-        "Structured ASP.NET Core REST API for managing training center students, instructors, courses, and enrollments.",
-      summary:
-        "A backend management system built to demonstrate clean separation of concerns using 3-Tier Architecture and SOLID principles. Exposes documented Swagger REST endpoints for course lifecycles, instructor assignments, student records, and enrollment operations.",
-      tech: [
-        "C#",
-        "ASP.NET Core",
-        "Entity Framework Core",
-        "SQL Server",
-        "REST API",
-        "3-Tier Architecture",
-        "SOLID",
-      ],
-      githubUrl: "https://github.com/mohmedlq/TrainingCenter-Backend",
-      image: "/Images/training.png",
-      imageAlt:
-        "Swagger UI documentation showing Courses and Enrollments REST API endpoints for Training Center Backend",
-      imageWidth: 1920,
-      imageHeight: 1080,
-      diagramKey: "training-center",
-      caseStudy: {
-        problem: [
-          "Training centers coordinate interlocking entities: students, instructors, courses, and enrollments. Without a well-structured backend contract, business rules leak into controllers or client code and become difficult to extend.",
-        ],
-        solution: [
-          "Built a dedicated ASP.NET Core REST API organized in a 3-Tier Architecture. Courses, instructors, students, and enrollments are exposed through clear CRUD and lookup endpoints (such as filtering courses by code, instructor, or status, and querying enrollments by student or course) documented with Swagger UI.",
-        ],
-        architectureIntro:
-          "Organized into three explicit layers so HTTP routing, domain validation, and SQL Server persistence evolve independently.",
-        architectureLayers: [
-          {
-            layer: "API Presentation Layer",
-            components: [
-              "ASP.NET Core Controllers",
-              "DTOs",
-              "Swagger / OpenAPI",
-            ],
-            responsibility:
-              "Exposes REST endpoints for courses, enrollments, students, and instructors with clear HTTP status codes.",
-          },
-          {
-            layer: "Business Logic Layer",
-            components: ["C# Services", "SOLID Interfaces", "Domain Validation"],
-            responsibility:
-              "Encapsulates enrollment rules, course status checks, and coordination between entities.",
-          },
-          {
-            layer: "Data Access & Storage",
-            components: ["Entity Framework Core", "SQL Server"],
-            responsibility:
-              "Manages relational mappings, foreign-key integrity, and database queries.",
-          },
-        ],
-        decisions: [
-          {
-            choice: "3-Tier Architecture with SOLID principles",
-            rationale:
-              "Separating controllers, business logic, and data access keeps each unit focused and prepares the API for frontend consumption without tightly coupling to database models.",
-          },
-          {
-            choice: "Swagger / OpenAPI documentation",
-            rationale:
-              "Provides a verifiable, interactive contract for testing endpoints like /api/Enrollments and /api/CoursesController directly.",
-          },
-        ],
-        challenges: [
-          {
-            title: "Designing clean relational boundaries for enrollments",
-            detail:
-              "Enrollments connect students and courses with status and lifecycle rules. Exposing dedicated lookup routes by student and by course keeps client queries straightforward.",
-          },
-        ],
-        results: [
-          "Delivered a complete, open-source backend repository with documented REST endpoints for courses, enrollments, students, and instructors.",
-        ],
+          "Nashat is publicly available. Its source code repository is private.",
       },
     },
     {
       slug: "dvld",
-      index: "04",
+      index: "03",
       name: "DVLD System",
-      subtitle: "Driving and Vehicle License Department",
-      category: "Desktop Management System",
+      subtitle: "Driving and Vehicle Licensing System",
+      category: "Desktop Application",
       featured: false,
       status: "Completed Desktop System",
-      role: "Backend & System Developer",
+      role: "Backend & Desktop Developer",
       contributionScope:
-        "Full desktop application implementation, 3-Tier business and data access layers, SQL Server database design, and ADO.NET integration.",
+        "Desktop application development, 3-tier architecture, SQL Server database design, business logic, and ADO.NET data access.",
       oneLine:
-        "Enterprise-style C# desktop system for managing applicants, driving examinations, local and international licenses, renewals, and detentions.",
+        "A C# desktop application for managing driver applications, tests, license issuance, renewals, and related services.",
       summary:
-        "A comprehensive .NET desktop management system modeling real licensing department workflows. Covers applicant registration, test scheduling, issuing local and international licenses, handling lost or damaged replacements, renewals, and detained license release workflows.",
-      tech: [
-        "C#",
-        ".NET",
-        "SQL Server",
-        "ADO.NET",
-        "3-Tier Architecture",
-        "OOP",
-      ],
+        "DVLD models the main workflows of a driver and vehicle licensing department. It covers applicant records, driving tests, local and international licenses, replacements, renewals, and license detention workflows, with the business rules handled in a dedicated layer.",
+      tech: ["C#", ".NET", "Windows Forms", "SQL Server", "ADO.NET", "3-Tier Architecture", "OOP"],
       githubUrl: "https://github.com/mohmedlq/Drivers-Vehicles-Licensing-System",
       image: "/Images/Dvld.png",
-      imageAlt:
-        "DVLD desktop management system dashboard showing license counts and issuing, replacement, and management services",
+      imageAlt: "DVLD desktop application dashboard for driver and vehicle licensing services",
       imageWidth: 1920,
       imageHeight: 1080,
       diagramKey: "dvld",
       caseStudy: {
         problem: [
-          "Driver licensing workflows involve strict multi-step prerequisites: an applicant cannot receive a local license without passing required tests, cannot obtain an international license without an active local license, and cannot renew a detained license without resolving the detention.",
+          "Driver licensing involves several connected steps. An applicant must meet the requirements for each service, and actions such as issuing or renewing a license depend on the applicant's previous records and current license status.",
+          "These rules need to be enforced consistently across application handling, examinations, license issuance, and follow-up services.",
         ],
         solution: [
-          "Built a full C# and .NET desktop system backed by SQL Server and ADO.NET that enforces these real-world rules across application intake, examinations, local and international issuance, replacements for lost or damaged licenses, renewals, and detention management.",
+          "I built a C# desktop application backed by SQL Server to manage applicant records, test scheduling and results, local and international license issuance, replacements for lost or damaged licenses, renewals, and detention records.",
+          "The application uses a dedicated business layer to validate service requirements before data is changed, while ADO.NET handles parameterized database operations.",
         ],
         architectureIntro:
-          "Implemented with a strict 3-Tier Architecture separating desktop forms, object-oriented business classes, and parameterized ADO.NET data access.",
+          "The application follows a 3-tier structure that separates the Windows Forms interface, business rules, and SQL Server data access.",
         architectureLayers: [
           {
-            layer: "Desktop UI Layer",
-            components: [".NET Windows Forms", "Service Dashboards"],
+            layer: "Presentation Layer",
+            components: ["C# Windows Forms", "Application Screens", "Service Dashboards"],
             responsibility:
-              "Guides operators through issuing, replacement, examination, and license management workflows.",
+              "Provides the screens used to manage applicants, schedule tests, issue licenses, and handle renewals and replacements.",
           },
           {
             layer: "Business Logic Layer",
-            components: ["C# OOP Entities", "Workflow Validation"],
+            components: ["C# Classes", "OOP", "Workflow Validation"],
             responsibility:
-              "Enforces licensing prerequisites, expiration checks, test pass requirements, and detention rules.",
+              "Applies licensing requirements, checks test results and license status, and controls the rules for each service.",
           },
           {
             layer: "Data Access Layer",
-            components: ["ADO.NET", "SQL Server"],
+            components: ["ADO.NET", "Parameterized SQL", "SQL Server"],
             responsibility:
-              "Executes parameterized queries against a normalized relational database of people, applications, tests, drivers, and licenses.",
+              "Runs parameterized queries and manages data access for people, applications, tests, drivers, and licenses.",
           },
         ],
         decisions: [
           {
-            choice: "ADO.NET with explicit SQL Server queries",
+            choice: "ADO.NET with SQL Server",
             rationale:
-              "Working directly with ADO.NET and SQL Server builds deep understanding of relational schemas, connection management, and parameterized queries without ORM abstraction.",
+              "Using ADO.NET made the database interactions explicit and provided direct experience with SQL queries, parameters, and connection management.",
           },
           {
-            choice: "Strict 3-Tier separation",
+            choice: "A separate business logic layer",
             rationale:
-              "Keeps complex licensing business rules decoupled from UI event handlers so validation logic stays reusable across multiple forms.",
+              "Keeping licensing rules outside the Windows Forms event handlers makes the code easier to maintain and prevents the interface from owning business decisions.",
+          },
+          {
+            choice: "3-tier architecture",
+            rationale:
+              "Separating presentation, business logic, and data access gives each part a clear responsibility and makes the application easier to change.",
           },
         ],
         challenges: [
           {
-            title: "Coordinating stateful multi-step licensing rules",
+            title: "Handling multi-step licensing requirements",
             detail:
-              "Every service type (new local, international, replacement, renewal, detention) depends on prior application and license state. Modeling these checks inside the business layer prevented invalid transitions.",
+              "Each service depends on the applicant's previous steps and current license state. The business layer checks these conditions before allowing an operation to proceed.",
+          },
+          {
+            title: "Keeping database access separate from the interface",
+            detail:
+              "Using a dedicated data access layer keeps SQL operations out of form code and makes database interactions more consistent through parameterized queries.",
           },
         ],
         results: [
-          "Completed a multi-module desktop system covering the full lifecycle of driver licensing operations, published on GitHub.",
+          "Completed a multi-module desktop application covering the main driver licensing workflows.",
+          "Published the project source code on GitHub.",
         ],
+        honestyNote:
+          "This is a completed desktop project. The source code is available in the linked GitHub repository.",
+      },
+    },
+    {
+      slug: "ai-api",
+      index: "04",
+      name: "AI API",
+      subtitle: "Multi-Provider AI Integration API",
+      category: "Backend API",
+      featured: false,
+      status: "Completed API Project",
+      role: "Backend Developer",
+      contributionScope:
+        "Designed and built an ASP.NET Core Web API for integrating AI providers, handling structured prompts, configuring generation parameters, and returning model responses.",
+      oneLine:
+        "A unified API for sending prompts to different AI providers and receiving responses in a requested structure.",
+      summary:
+        "AI API provides one integration point for working with multiple AI providers. Each request can include a prompt, a JSON schema for the expected response, a temperature value, and a token limit. The API sends the request to the selected provider and returns the generated response. Current integrations include Google Gemini, Groq, and Cloudflare, with a structure that can be extended to other compatible providers using their API credentials and connection settings.",
+      tech: [
+        "ASP.NET Core Web API",
+        "C#",
+        "Google Gemini",
+        "Groq",
+        "Cloudflare",
+      ],
+      githubUrl: "https://github.com/mohmedlq/Ai_Generation_API",
+      image: "/Images/ai-api.png",
+      imageAlt: "AI API project preview",
+      caseStudy: {
+        problem: [
+          "Integrating AI models into applications often means working with different provider APIs, request formats, and configuration options. Implementing each integration separately can create duplicated code and make it harder to switch providers.",
+          "Applications also need control over the generated response, including its expected structure, creativity, and maximum output length.",
+        ],
+        solution: [
+          "Built a centralized ASP.NET Core Web API that gives client applications a consistent way to send requests to supported AI providers.",
+          "A request can contain a prompt, a JSON schema describing the expected output, a temperature value, and a token limit. The API uses the selected provider's configuration to send the request and return the model response.",
+        ],
+        architectureIntro:
+          "The API acts as an integration layer between client applications and external AI providers. It receives generation settings, selects the configured provider, and handles the provider request and response.",
+        architectureLayers: [
+          {
+            layer: "API Layer",
+            components: ["ASP.NET Core Web API", "C#", "Request Validation"],
+            responsibility:
+              "Receives generation requests and processes the prompt, response schema, temperature, token limit, and provider selection.",
+          },
+          {
+            layer: "Provider Integration",
+            components: ["Google Gemini", "Groq", "Cloudflare"],
+            responsibility:
+              "Connects to the selected provider, sends the configured generation request, and handles the returned response.",
+          },
+          {
+            layer: "Provider Configuration",
+            components: ["API Keys", "Provider Settings"],
+            responsibility:
+              "Stores and applies the credentials and connection settings required to communicate with each supported provider.",
+          },
+        ],
+        decisions: [
+          {
+            choice: "A shared API for multiple AI providers",
+            rationale:
+              "A common integration layer lets client applications use supported providers through one backend contract instead of implementing each provider integration themselves.",
+          },
+          {
+            choice: "Schema-guided response generation",
+            rationale:
+              "Passing a JSON schema with the request helps define the expected response shape and makes generated data easier for client applications to consume.",
+          },
+          {
+            choice: "Configurable generation parameters",
+            rationale:
+              "Allowing each request to set temperature and token limits gives the calling application control over generation behavior and response length.",
+          },
+        ],
+        challenges: [
+          {
+            title: "Handling provider-specific request formats",
+            detail:
+              "AI providers can differ in their endpoints, authentication methods, and request conventions. The integration layer keeps provider communication behind a shared API so client applications do not need to manage those differences directly.",
+          },
+          {
+            title: "Returning responses in a predictable structure",
+            detail:
+              "Many application workflows need structured data rather than free-form text. Supplying a JSON schema gives the model a defined output format to follow where the selected provider supports structured generation.",
+          },
+        ],
+        results: [
+          "Built a centralized ASP.NET Core API for communicating with multiple AI providers.",
+          "Made the prompt, expected JSON schema, temperature, and token limit configurable for each request.",
+          "Added integrations for Google Gemini, Groq, and Cloudflare, with room to extend the API to other compatible providers.",
+        ],
+        honestyNote:
+          "The API currently integrates Google Gemini, Groq, and Cloudflare. Adding another provider may require implementing its specific authentication and request format; an API key alone is not sufficient for every provider.",
       },
     },
   ],
-  additionalWork: [
-    {
-      name: "Banking Management System",
-      category: "Systems & OOP Project",
-      status: "Completed",
-      summary:
-        "C++ console banking application featuring separate employee and customer portals, authentication, deposits, withdrawals, transfers, and persistent file-based storage.",
-      tech: ["C++", "OOP", "File Persistence"],
-    },
-  ],
+  additionalWork: [],
 };
 
 const arContent: PortfolioCopy = {
@@ -1021,12 +1025,12 @@ const arContent: PortfolioCopy = {
     switchToEnglish: "Switch language to English",
     switchToDark: "التبديل إلى الوضع الداكن",
     switchToLight: "التبديل إلى الوضع الفاتح",
-    quickJump: "انتقال سريع",
+    quickJump: "تنقل سريع",
     quickJumpHint: "Ctrl K",
   },
   palette: {
     placeholder: "ابحث عن قسم أو مشروع أو إجراء...",
-    noResults: "ما لقيت نتائج تطابق بحثك.",
+    noResults: "لم نعثر على نتائج مطابقة.",
     sectionsGroup: "أقسام الموقع",
     projectsGroup: "تفاصيل المشاريع",
     actionsGroup: "إجراءات سريعة",
@@ -1037,16 +1041,16 @@ const arContent: PortfolioCopy = {
     downloadCv: "تحميل السيرة الذاتية (PDF)",
     closeHint: "Esc للإغلاق",
     navigateHint: "الأسهم للتنقل",
-    selectHint: "Enter للفتح",
+    selectHint: "اضغط Enter للاختيار",
   },
   hero: {
     eyebrow: "محمد إبراهيم آدم · مطور برمجيات متكامل",
-    headline: "أبني برمجيات عملية تخدم الناس فعليا.",
+    headline: "أطوّر برمجيات تسهّل العمل وتحل مشكلات حقيقية.",
     highlightWords: ["برمجيات", "عملية"],
     bodyPrefix: "أركز في عملي على ",
     bodyStack: "ASP.NET Core و C# و React و TypeScript",
     bodySuffix:
-      "، من تصميم قواعد البيانات والـ APIs حتى بناء واجهات ويب سريعة وواضحة. أهتم بالأنظمة التي تحل مشاكل حقيقية في أرض الواقع، مثل متابعة حضور المدارس وتنظيم الأنشطة والتقارير.",
+      "، وأعمل على تطوير الأنظمة الخلفية وقواعد البيانات وواجهات الويب. يهمني أن تكون البرمجيات مفيدة في الاستخدام اليومي، مثل أنظمة متابعة الحضور وتنظيم الأنشطة المدرسية والتقارير.",
     ctaPrimary: "تصفح المشاريع",
     ctaSecondary: "تواصل معي",
     ctaGithub: "حسابي على GitHub",
@@ -1057,23 +1061,22 @@ const arContent: PortfolioCopy = {
     primaryStackValue: "ASP.NET Core, C#, EF Core, PostgreSQL, React, TypeScript",
     focusLabel: "مجال التركيز",
     focusValue:
-      "بناء الأنظمة الخلفية (Backend)، تصميم قواعد البيانات، واجهات REST API، وتطوير منتجات الويب كاملة.",
+      "تطوير الأنظمة الخلفية، وتصميم قواعد البيانات، وبناء REST APIs وتطبيقات ويب متكاملة.",
     recentLabel: "أحدث أعمالي",
     recentValue: "مواظب (إدارة الحضور) ونشاط (الأنشطة المدرسية)",
     locationLabel: "الموقع",
     locationValue: "السعودية (متاح للعمل عن بعد)",
-    shortcutTip: "اضغط Ctrl+K للانتقال السريع بين الأقسام أو تبديل المظهر.",
+    shortcutTip: "استخدم Ctrl+K للتنقل بين أقسام الموقع أو تغيير المظهر.",
   },
   work: {
     eyebrow: "01 / أعمالي",
-    title: "مشاريع ومنتجات بنيتها من الصفر",
+    title: "مشاريعي",
     intro:
-      "نماذج من أنظمة ومنصات حقيقية ركزت فيها على فهم المشكلة أولا، ثم بناء بنية برمجية متماسكة وسهلة التطوير.",
-    additionalEyebrow: "أنظمة خلفية وسطح مكتب",
-    additionalTitle: "مشاريع أخرى مكتملة",
-    additionalIntro:
-      "مشاريع مفتوحة المصدر ركزت فيها على فصل الطبقات وتنظيم قواعد البيانات وتطبيق قواعد العمل بدقة.",
-    foundationalEyebrow: "مشاريع تأسيسية",
+      "مجموعة من الأنظمة التي طورتها لمعالجة احتياجات عملية، مع الاهتمام بتنظيم الكود وسهولة صيانة النظام وتطويره.",
+    additionalEyebrow: "",
+    additionalTitle: "",
+    additionalIntro: "",
+    foundationalEyebrow: "",
     roleContributionLabel: "دوري في المشروع",
     roleLabel: "الدور",
     stackLabel: "التقنيات المستخدمة",
@@ -1087,14 +1090,14 @@ const arContent: PortfolioCopy = {
     eyebrow: "02 / المهارات التقنية",
     title: "الأدوات التي أعمل بها يوميا",
     intro:
-      "نقطة قوتي الأساسية في الـ Backend باستخدام C# و ASP.NET Core وقواعد البيانات مثل PostgreSQL و SQL Server، وأبني الواجهات الأمامية بـ React و TypeScript.",
+      "أركز بشكل أساسي على تطوير Backend باستخدام C# و ASP.NET Core، وتصميم قواعد البيانات باستخدام PostgreSQL و SQL Server، إلى جانب بناء الواجهات باستخدام React و TypeScript.",
     allTab: "الكل",
     filterAriaLabel: "تصفية المهارات حسب المجال",
     categories: [
       {
         index: "01",
         title: "Backend",
-        summary: "بناء الـ APIs ومنطق النظام والصلاحيات وهيكلة خوادم نظيفة يسهل تطويرها.",
+        summary: "تطوير APIs وتنفيذ منطق الأعمال والصلاحيات، مع تنظيم خدمات Backend قابلة للصيانة والتوسع.",
         items: [
           "C#",
           "ASP.NET Core",
@@ -1108,7 +1111,7 @@ const arContent: PortfolioCopy = {
       {
         index: "02",
         title: "Frontend",
-        summary: "واجهات ويب حديثة ومتجاوبة ومربوطة بشكل سليم مع خدمات الـ Backend.",
+        summary: "بناء واجهات ويب متجاوبة وربطها بخدمات Backend بطريقة واضحة ومنظمة.",
         items: [
           "React",
           "TypeScript",
@@ -1121,7 +1124,7 @@ const arContent: PortfolioCopy = {
       {
         index: "03",
         title: "Databases",
-        summary: "تصميم الجداول والعلاقات وضبط الفهارس وتحسين سرعة الاستعلامات.",
+        summary: "تصميم قواعد البيانات العلائقية، وتنظيم العلاقات والفهارس، وتحسين أداء الاستعلامات.",
         items: [
           "PostgreSQL",
           "SQL Server",
@@ -1134,7 +1137,7 @@ const arContent: PortfolioCopy = {
       {
         index: "04",
         title: "Engineering",
-        summary: "الأسس الهندسية التي تضمن كودا مقروءا وقابلا للصيانة على المدى الطويل.",
+        summary: "مبادئ هندسية تساعد على كتابة كود واضح يسهل فهمه وصيانته مع مرور الوقت.",
         items: [
           "Object-Oriented Programming",
           "SOLID Principles",
@@ -1148,36 +1151,36 @@ const arContent: PortfolioCopy = {
   },
   about: {
     eyebrow: "03 / عني",
-    headline: "المهم عندي ليس كتابة الكود فقط، بل أن يعمل النظام بثبات عندما يستخدمه الناس يوميا.",
+    headline: "أهتم بأن يعمل البرنامج كما ينبغي عندما يعتمد عليه الناس في عملهم اليومي.",
     locationNote: "مقيم في السعودية · متاح للعمل عن بعد",
     paragraphs: [
-      "أنا محمد إبراهيم آدم، مطور برمجيات متكامل بدأت شغفي من عالم الـ Backend. خبرتي الأساسية في C# و ASP.NET Core و Entity Framework Core إلى جانب PostgreSQL و SQL Server، وأركز فيها على تصميم قواعد بيانات واضحة و APIs منظمة تحافظ على سلامة منطق العمل.",
-      "بعد ذلك توسعت إلى React و TypeScript و TanStack Query حتى أستطيع بناء المنتج بالكامل من قاعدة البيانات إلى شاشة المستخدم. هذا الفهم للجانبين يختصر الكثير من التعقيد ويجعل التكامل بين الواجهة والخلفية أمتن.",
-      "معظم أعمالي الأخيرة موجهة لاحتياجات إدارية حقيقية، مثل متابعة الحضور والغياب في مواظب، وتسهيل أعمال النشاط والتقارير المدرسية في نشاط. أستمتع بتحويل الإجراءات اليدوية المبعثرة إلى أدوات رقمية مرتبة ومريحة.",
+      "أنا محمد إبراهيم آدم، مطور برمجيات Full-Stack، وخلفيتي الأساسية في تطوير Backend باستخدام C# و ASP.NET Core و Entity Framework Core، والعمل مع PostgreSQL و SQL Server. أركز على بناء APIs واضحة وقواعد بيانات تعكس منطق النظام وتحافظ على ترابط بياناته.",
+      "لاحقا تعلمت React و TypeScript و TanStack Query لأتمكن من تطوير التطبيق من قاعدة البيانات حتى واجهة المستخدم. والعمل على الجانبين يساعدني على تصميم تكامل أوضح بين الواجهة والخلفية ومعالجة مشكلات الربط مبكرا.",
+      "تركز مشاريعي الأخيرة على احتياجات مدرسية فعلية؛ فمواظب ينظم متابعة الحضور والغياب، ونشاط يساعد في إعداد أعمال النشاط والتقارير المدرسية. أستمتع بفهم الإجراءات اليومية وتحويل الخطوات المتفرقة إلى أدوات رقمية واضحة وسهلة الاستخدام.",
     ],
     principles: [
       {
-        title: "افهم المشكلة قبل الكود",
+        title: "افهم طريقة العمل أولا",
         detail:
-          "أفضل الأنظمة تبدأ بفهم طريقة عمل الناس فعليا والحالات الاستثنائية قبل تصميم الجداول أو المسارات.",
+          "قبل تصميم قاعدة البيانات أو الـ API، أحرص على فهم من سيستخدم النظام، وكيف تتم العملية، وما الحالات التي يجب أن يتعامل معها.",
       },
       {
-        title: "فصل واضح بين الطبقات",
+        title: "حافظ على وضوح الطبقات",
         detail:
-          "عندما تكون حدود الواجهة والـ API ومنطق العمل وقواعد البيانات واضحة، تصبح الصيانة والتوسع أسهل بكثير.",
+          "الفصل الواضح بين الواجهة والـ API ومنطق الأعمال والوصول إلى البيانات يجعل فهم النظام وصيانته وتطويره أسهل.",
       },
       {
-        title: "بساطة مدروسة",
+        title: "اختر الحل الأبسط المناسب",
         detail:
-          "أفضل استخدام أدوات مجربة وأنواع صريحة واستعلامات محسنة بدلا من التعقيد الذي لا يضيف قيمة حقيقية.",
+          "أفضل الأدوات المعروفة والأنواع الواضحة والاستعلامات الفعالة، ولا أضيف تعقيدا ما لم يكن له سبب عملي.",
       },
     ],
   },
   contact: {
     eyebrow: "04 / تواصل",
-    title: "عندك مشروع أو فرصة عمل أو نقاش تقني؟",
+    title: "لنتحدث عن فرصة عمل أو مشروع",
     intro:
-      "إذا كنت تبحث عن مطور Backend أو Full-Stack، أو حاب تستفسر عن أي من المشاريع المعروضة، يسعدني تواصلك عبر البريد الإلكتروني.",
+      "للتواصل بشأن فرص Backend أو Full-Stack، أو للاستفسار عن أحد المشاريع أو مناقشة فكرة تقنية، يمكنك مراسلتي عبر البريد الإلكتروني.",
     sendEmail: "راسلني عبر البريد",
     copyEmail: "نسخ البريد",
     emailCopied: "تم النسخ",
@@ -1192,7 +1195,7 @@ const arContent: PortfolioCopy = {
     whatsapp: "واتساب",
   },
   footer: {
-    copyright: "محمد إبراهيم آدم · مبني بـ React و TypeScript و Motion.",
+    copyright: "محمد إبراهيم آدم · تطوير باستخدام React و TypeScript و Motion.",
     github: "GitHub",
     linkedin: "LinkedIn",
     email: "البريد",
@@ -1200,10 +1203,10 @@ const arContent: PortfolioCopy = {
   },
   caseStudy: {
     skipToContent: "انتقل إلى محتوى دراسة الحالة",
-    backToWork: "العودة إلى الأعمال المختارة",
+    backToWork: "العودة إلى المشاريع",
     eyebrowPrefix: "دراسة حالة",
-    openLiveApp: "فتح التطبيق المباشر",
-    viewRepository: "عرض المستودع",
+    openLiveApp: "زيارة التطبيق",
+    viewRepository: "عرض مستودع الكود",
     statusLabel: "الحالة",
     roleLabel: "الدور",
     technologiesLabel: "التقنيات الرئيسية",
@@ -1217,25 +1220,25 @@ const arContent: PortfolioCopy = {
       { id: "results", label: "06. النطاق والنتائج" },
     ],
     problemEyebrow: "01 / المشكلة",
-    problemTitle: "السياق التشغيلي",
+    problemTitle: "المشكلة",
     solutionEyebrow: "02 / الحل",
-    solutionTitle: "ما تم بناؤه",
+    solutionTitle: "تنفيذ الحل",
     myContribution: "مساهمتي",
     architectureEyebrow: "03 / المعمارية",
-    architectureTitle: "هيكلة النظام",
+    architectureTitle: "بنية النظام",
     decisionsEyebrow: "04 / القرارات التقنية",
-    decisionsTitle: "أهم الاختيارات التقنية",
+    decisionsTitle: "القرارات التقنية",
     challengesEyebrow: "05 / التحديات الهندسية",
-    challengesTitle: "مشاكل تم حلها أثناء التنفيذ",
+    challengesTitle: "تحديات التنفيذ",
     challengePrefix: "تحدي",
-    resultsEyebrow: "06 / النطاق والنتائج",
-    resultsTitle: "النتائج الموثقة",
+    resultsEyebrow: "06 / النتائج",
+    resultsTitle: "ما تحقق",
     noteLabel: "ملاحظة:",
     allProjects: "كل المشاريع",
     nextCaseStudy: "دراسة الحالة التالية",
     notFoundCode: "404",
     notFoundTitle: "دراسة الحالة غير موجودة.",
-    notFoundBody: "رابط المشروع الذي اتبعته لا يطابق أي دراسة حالة في هذا الموقع.",
+    notFoundBody: "تعذر العثور على صفحة المشروع. ربما نُقلت الصفحة أو أزيلت.",
     returnToWork: "العودة إلى الأعمال المختارة",
   },
   notFound: {
@@ -1247,12 +1250,12 @@ const arContent: PortfolioCopy = {
   },
   diagrams: {
     systemFlow: "تدفق النظام",
-    feedsInto: "يتغذى إلى",
+    feedsInto: "ينتقل إلى",
     mowathibTitle: "مخطط النظام / مواظب",
     mowathibBadge: "معمارية من 4 طبقات",
     mowathibCaption: "مخطط المعمارية (نشر مدرسي خاص)",
     nashatTitle: "مسار عمل منصة نشاط",
-    trainingTitle: "معمارية مركز التدريب (3-Tier)",
+    trainingTitle: "",
     dvldTitle: "معمارية نظام التراخيص DVLD (3-Tier)",
   },
   projects: [
@@ -1260,17 +1263,17 @@ const arContent: PortfolioCopy = {
       slug: "mowathib",
       index: "01",
       name: "مواظب | Mowathib",
-      subtitle: "منصة إدارة حضور وغياب الطلاب",
+      subtitle: "نظام لإدارة حضور الطلاب وغيابهم",
       category: "منصة ويب متكاملة",
       featured: true,
       status: "منتج نشط",
       role: "مطور Full-Stack",
       contributionScope:
-        "هندسة الخلفية، تصميم قاعدة البيانات العلائقية وتحسين الاستعلامات، نظام الصلاحيات المبني على الأدوار، وواجهات React.",
+        "تطوير Backend، وتصميم قاعدة البيانات العلائقية وتحسين الاستعلامات، وتنفيذ الصلاحيات حسب الأدوار، وبناء واجهة React.",
       oneLine:
-        "منصة تشغيلية لإدارة حضور المدارس تغطي التسجيل اليومي، القيود، الصلاحيات، السجل التاريخي، والتقارير.",
+        "نظام مدرسي لإدارة الرصد اليومي والقيود وصلاحيات المستخدمين وسجل الحضور والتقارير.",
       summary:
-        "مبنية حول تدفقات عمل مدرسية حقيقية وليس مجرد مثال CRUD تقليدي. ينظم مواظب تسجيل الطلاب، رصد الحضور اليومي، الصلاحيات حسب الدور، سجل الحضور التاريخي، والتقارير المنظمة فوق خلفية ASP.NET Core و PostgreSQL محسنة.",
+        "طُوّر مواظب ليتناسب مع إجراءات العمل اليومية في المدرسة. يجمع بيانات الطلاب وقيود الفصول ورصد الحضور والصلاحيات وسجل الحضور والتقارير في نظام واحد، مع Backend مبني باستخدام ASP.NET Core وقاعدة بيانات PostgreSQL.",
       tech: [
         "ASP.NET Core",
         "C#",
@@ -1281,49 +1284,49 @@ const arContent: PortfolioCopy = {
         "TanStack Query",
       ],
       image: "/Images/mowathib-landing.jpg",
-      imageAlt: "Mowathib landing page with live interactive attendance preview",
+      imageAlt: "Mowathib homepage with an interactive attendance preview",
       imageWidth: 1920,
       imageHeight: 1080,
       gallery: [
         {
           src: "/Images/mowathib-landing.jpg",
-          alt: "Mowathib landing page showcasing real-time school attendance management",
-          caption: "Landing Page",
+          alt: "Mowathib homepage for managing school attendance",
+          caption: "Homepage",
         },
         {
           src: "/Images/mowathib-dashboard.png",
-          alt: "Mowathib live monitoring dashboard with class pulse heatmap and daily attendance rate",
-          caption: "Live Monitoring Dashboard",
+          alt: "Mowathib dashboard showing class attendance and daily attendance rates",
+          caption: "Attendance Dashboard",
         },
         {
           src: "/Images/mowathib-reports.jpg",
-          alt: "Mowathib reports and analytics center with weekly discipline trends and absence breakdowns",
-          caption: "Reports & Analytics Center",
+          alt: "Mowathib reports showing attendance trends and absence summaries",
+          caption: "Reports and Analytics",
         },
         {
           src: "/Images/mowathib-years.png",
-          alt: "Mowathib academic years and 18-week schedule management view",
-          caption: "Academic Years & Weeks",
+          alt: "Mowathib academic year and 18-week schedule settings",
+          caption: "Academic Years and Weeks",
         },
       ],
       diagramKey: "mowathib",
       caseStudy: {
         problem: [
-          "ترصد المدارس الحضور اليومي عبر صفوف وفصول وفترات دراسية متعددة، لكن العديد منها لا يزال يعتمد على ملفات Excel متفرقة أو كشوف ورقية، مما يصعب مراجعة السجل التاريخي أو إعداد التقارير الإدارية في وقتها.",
-          "أي منصة موثوقة لهذا السياق يجب أن تفرض حدودا صارمة بين أدوار المستخدمين مع إبقاء عملية الرصد اليومية سريعة وموثوقة.",
+          "تحتاج المدارس إلى متابعة حضور الطلاب عبر صفوف وفصول وفترات دراسية متعددة. وعندما تكون البيانات موزعة بين ملفات Excel والكشوف الورقية، تصبح مراجعة سجل الطالب والتأكد من قيده وإعداد التقارير عملية تستغرق وقتا وجهدا.",
+          "كما يحتاج النظام إلى تحديد صلاحيات كل فئة من الموظفين بدقة، مع الحفاظ على سرعة عملية رصد الحضور اليومية.",
         ],
         solution: [
-          "يوحد مواظب سجلات الطلاب وقيود الفصول وجلسات الحضور اليومية في تطبيق ويب واحد. يسجل الموظفون الدخول بصلاحيات تناسب أدوارهم لرصد الحضور ومراجعة السجلات دون مطابقة يدوية.",
-          "في الواجهة الأمامية، يتولى React مع TypeScript و TanStack Query إدارة حالة الخادم والتخزين المؤقت والمزامنة المتوقعة بين الفصول والتقارير.",
+          "يجمع مواظب بيانات الطلاب وقيود الفصول وسجلات الحضور اليومية في تطبيق ويب واحد. يستطيع الموظف رصد الحضور أو مراجعته بحسب الفصل والتاريخ، والاطلاع على سجل الطالب دون الحاجة إلى مطابقة ملفات متفرقة.",
+          "تعتمد الواجهة على React و TypeScript، ويستخدم TanStack Query لجلب بيانات الخادم وتخزينها مؤقتا وتحديثها عند التنقل بين شاشات الفصول والتقارير.",
         ],
         architectureIntro:
-          "يتبع النظام معمارية منفصلة بين العميل والخادم مع فصل واضح بين طبقة العرض وعقود الـ API ومنطق الأعمال والتخزين العلائقي.",
+          "يعتمد مواظب على معمارية Client-Server، مع فصل مسؤوليات الواجهة وطبقة API ومنطق الأعمال وقاعدة البيانات، مما يجعل كل جزء أوضح وأسهل في الصيانة والتطوير.",
         architectureLayers: [
           {
             layer: "تطبيق العميل",
             components: ["React", "TypeScript", "TanStack Query"],
             responsibility:
-              "واجهات مخصصة حسب الدور لرصد الحضور، إدارة الطلاب والقيود، البحث في السجل، والتخزين المؤقت لحالة الخادم.",
+              "تعرض واجهات مناسبة لكل دور، وتتيح رصد الحضور وإدارة الطلاب والقيود والبحث في السجل، مع إدارة بيانات الخادم مؤقتا.",
           },
           {
             layer: "طبقة الـ API والصلاحيات",
@@ -1333,92 +1336,92 @@ const arContent: PortfolioCopy = {
               "REST Endpoints",
             ],
             responsibility:
-              "التحقق من الطلبات، المصادقة، سياسات الصلاحيات حسب الدور، وعقود الاستجابة المنظمة.",
+              "تتحقق من الطلبات، وتدير المصادقة والصلاحيات المرتبطة بكل دور، وتعيد استجابات API موحدة.",
           },
           {
             layer: "منطق الأعمال والوصول للبيانات",
             components: ["C#", "Entity Framework Core", "Query Optimization"],
             responsibility:
-              "قواعد القيد والحضور، الاستعلامات المحددة (Projections)، وتحسين أداء الاستعلامات العلائقية.",
+              "تطبق قواعد القيد والحضور، وتستخدم Projections لاختيار البيانات المطلوبة فقط، مع تحسين استعلامات قاعدة البيانات.",
           },
           {
             layer: "قاعدة البيانات",
             components: ["PostgreSQL", "Relational Schema", "Indexing"],
             responsibility:
-              "تخزين معياري للطلاب والقيود وسجلات الحضور مع فهرسة مناسبة للتقارير التاريخية.",
+              "تخزن بيانات الطلاب والقيود والحضور في جداول مترابطة، مع فهارس تساعد على تنفيذ استعلامات السجل والتقارير.",
           },
         ],
         decisions: [
           {
             choice: "ASP.NET Core و C# للنظام الخلفي",
             rationale:
-              "الأنواع الصارمة وحقن التبعيات وأدوات الصلاحيات المدمجة تجعل قواعد الوصول حسب الدور واضحة وأسهل في الصيانة.",
+              "يوفر C# نظام أنواع واضحا، كما يقدم ASP.NET Core أدوات مدمجة لحقن التبعيات وإدارة الصلاحيات، مما يساعد على تنظيم قواعد الوصول حسب الدور.",
           },
           {
             choice: "PostgreSQL مع Entity Framework Core",
             rationale:
-              "بيانات الحضور والقيود بطبيعتها علائقية. يوفر PostgreSQL تكاملا علائقيا وفهرسة قوية، بينما يسهل EF Core كتابة استعلامات آمنة بالأنواع.",
+              "ترتبط بيانات الحضور بالطلاب والفصول والقيود، لذلك تناسبها قاعدة بيانات علائقية مثل PostgreSQL. ويساعد EF Core على التعامل مع البيانات باستعلامات واضحة ومحددة الأنواع.",
           },
           {
             choice: "React و TypeScript و TanStack Query في الواجهة",
             rationale:
-              "فصل حالة الخادم عن حالة الواجهة المحلية يقلل أخطاء البيانات القديمة في شاشات الحضور.",
+              "يفصل TanStack Query بيانات الخادم عن حالة الواجهة المحلية، ويسهل إدارة التخزين المؤقت وتحديث البيانات بين شاشات الحضور.",
           },
         ],
         challenges: [
           {
             title: "نمذجة تاريخ القيد مع الحضور اليومي",
             detail:
-              "قد ينتقل الطالب بين الفصول أو تتغير حالته خلال العام. ربط الحضور بعلاقات قيد واضحة يحفظ دقة التقارير التاريخية دون إفساد السجلات السابقة.",
+              "قد ينتقل الطالب إلى فصل آخر أو تتغير حالة قيده خلال العام الدراسي. لذلك يجب ربط كل سجل حضور بالقيد الصحيح حتى تظل التقارير التاريخية دقيقة.",
           },
           {
             title: "أداء استعلامات السجل والتقارير",
             detail:
-              "تنمو جداول الحضور باستمرار خلال العام الدراسي. تصميم الاستعلامات بـ Projections واضحة يمنع تحميل بيانات غير لازمة أثناء توليد التقارير.",
+              "تزداد سجلات الحضور طوال العام الدراسي. واستخدام Projections واستعلامات محددة يقلل تحميل بيانات لا تحتاجها شاشات السجل والتقارير.",
           },
           {
             title: "تطبيق حدود الصلاحيات بثبات",
             detail:
-              "يحتاج كل موظف مدرسي إلى مستوى مختلف من القراءة والتعديل، لذا تفرض القواعد في طبقة الـ API وليس بمجرد إخفاء عناصر الواجهة.",
+              "تختلف صلاحيات الموظفين بحسب مهامهم، لذلك يتحقق النظام من الأذونات داخل طبقة API عند تنفيذ العمليات، ولا يعتمد على إخفاء الأزرار في الواجهة فقط.",
           },
         ],
         results: [
-          "دمج إدارة الطلاب والقيود ورصد الحضور ومراجعة السجل والتقارير في منصة واحدة منظمة.",
-          "بناء قاعدة كود قابلة للصيانة بعقود TypeScript صارمة في العميل وخدمات ASP.NET Core متصلة بـ PostgreSQL.",
-          "تكريم رسمي بشهادة شكر وتقدير من إدارة مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية، موقعة من مدير المدرسة الأستاذ مساعد بن مبشر الشهري ومختومة بالختم الرسمي للمدرسة.",
+          "جمع إدارة الطلاب والقيود ورصد الحضور ومراجعة السجلات وإعداد التقارير في منصة واحدة.",
+          "تنظيم التطبيق باستخدام TypeScript في الواجهة وخدمات ASP.NET Core في الخلفية، مع PostgreSQL لتخزين البيانات.",
+          "حصل المشروع على شهادة شكر وتقدير من إدارة مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية، موقعة من مدير المدرسة الأستاذ مساعد بن مبشر الشهري ومختومة بالختم الرسمي.",
         ],
         traction: {
           metrics: [
-            { value: "1448هـ", label: "شهادة شكر وتقدير", detail: "تقديرا لمبادرة تطوير نظام مواظب" },
-            { value: "موثّقة", label: "توقيع وختم رسمي", detail: "مدرسة الأمير عبد المجيد الثانوية" },
+            { value: "1448هـ", label: "تكريم مدرسي", detail: "شهادة شكر وتقدير على تطوير مواظب" },
+            { value: "موثّقة", label: "توقيع وختم", detail: "مدرسة الأمير عبد المجيد الثانوية" },
           ],
           proofImages: [
             {
               src: "/Images/mowathib-certificate.jpg",
-              alt: "شهادة شكر وتقدير رسمية لتطوير نظام مواظب موقعة من مدير مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية ومختومة بالختم الرسمي",
-              caption: "شهادة شكر وتقدير رسمية (مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية، موقعة ومختومة)",
+              alt: "شهادة شكر وتقدير لتطوير نظام مواظب، موقعة من مدير المدرسة ومختومة بالختم الرسمي",
+              caption: "شهادة شكر وتقدير · مدرسة الأمير عبد المجيد بن عبد العزيز الثانوية",
             },
           ],
         },
         honestyNote:
-          "مواظب منصة خاصة نشطة، لذا فإن رابط النشر المباشر ومستودع الكود غير متاحين للعامة.",
+          "مواظب منصة مدرسية نشطة وخاصة؛ لذلك لا تتوفر روابط النشر أو مستودع الكود للعامة.",
       },
     },
     {
       slug: "nashat",
       index: "02",
       name: "نَشَاط | Nashat",
-      subtitle: "منصة الأنشطة والتقارير المدرسية",
+      subtitle: "نظام لإدارة الأنشطة والتقارير المدرسية",
       category: "منصة ويب متكاملة",
       featured: true,
       status: "منصة ويب مباشرة",
       role: "مطور Full-Stack",
       contributionScope:
-        "تنفيذ متكامل يشمل تصميم REST API، تدفقات صياغة المحتوى بمساعدة الذكاء الاصطناعي، تصدير PDF للطباعة، وواجهة React.",
+        "تطوير النظام من الواجهة إلى الخلفية، بما في ذلك REST API، ومساعد صياغة المحتوى بالذكاء الاصطناعي، وتصدير PDF، وواجهة React.",
       oneLine:
-        "منصة ويب تساعد المدارس على تخطيط الأنشطة وصياغة الإذاعات والتقارير وتصدير ملفات PDF جاهزة للطباعة.",
+        "منصة تساعد المدارس على تخطيط الأنشطة وإعداد الإذاعات والتقارير، ثم تصديرها في ملفات PDF جاهزة للطباعة.",
       summary:
-        "بنيت لتقليل التنسيق اليدوي المتكرر في أعمال النشاط المدرسي. يجمع نشاط تخطيط الأنشطة، مكتبة الإذاعات الصباحية، الصياغة بمساعدة الذكاء الاصطناعي، وتوليد تقارير PDF جاهزة للطباعة في مساحة عمل عربية واحدة.",
+        "طُورت منصة نشاط لتقليل الوقت الذي يقضيه منسقو النشاط في تنسيق المستندات يدويا. تجمع المنصة تخطيط الأنشطة ومكتبة الإذاعات الصباحية ومساعدا لصياغة المحتوى وتصدير التقارير إلى PDF ضمن واجهة عربية واحدة.",
       tech: [
         "ASP.NET Core",
         "React",
@@ -1458,86 +1461,86 @@ const arContent: PortfolioCopy = {
       diagramKey: "nashat",
       caseStudy: {
         problem: [
-          "يقضي منسقو النشاط المدرسي ساعات أسبوعيا في صياغة الإذاعات الصباحية المتكررة وتوثيق الفعاليات وتنسيق التقارير يدويا للطباعة والتسليم.",
-          "العمل متكرر وموزع بين محررات النصوص والقوالب وأدوات المحادثة، مما يصعب الحفاظ على تنسيق موحد.",
+          "يقضي منسقو النشاط المدرسي وقتا طويلا في إعداد الإذاعات الصباحية وتوثيق الفعاليات وتنسيق التقارير قبل طباعتها أو تسليمها.",
+          "غالبا ما تتوزع هذه المهام بين ملفات النصوص والقوالب وتطبيقات المحادثة، مما يجعل تنظيم العمل والحفاظ على تنسيق موحد أكثر صعوبة.",
         ],
         solution: [
-          "يوحد نشاط تخطيط الأنشطة ومكتبة الإذاعات وتوليد التقارير ومساعد صياغة المحتوى في منصة واحدة مخصصة.",
-          "يمكن للمستخدمين إنشاء مسودات منظمة وتعديل النص ليناسب سياق مدرستهم وإخراج ملف PDF جاهز للطباعة مباشرة من نفس الواجهة.",
+          "تجمع منصة نشاط تخطيط الأنشطة ومكتبة الإذاعات وإعداد التقارير ومساعد صياغة المحتوى في مكان واحد.",
+          "يستطيع المستخدم إنشاء مسودة منظمة وتعديلها بما يناسب مدرسته، ثم تصدير النسخة النهائية إلى PDF دون الحاجة إلى الانتقال بين أدوات مختلفة.",
         ],
         architectureIntro:
-          "يربط نشاط واجهة React و TypeScript متجاوبة بخدمة ASP.NET Core REST API تنسق توليد المحتوى وقوالب الأنشطة وإعداد المستندات.",
+          "تتصل واجهة نشاط المبنية باستخدام React و TypeScript بخدمة ASP.NET Core REST API، التي تتولى طلبات المحتوى وقوالب الأنشطة وتجهيز المستندات.",
         architectureLayers: [
           {
             layer: "مساحة عمل الويب",
             components: ["React", "TypeScript", "Tailwind CSS"],
             responsibility:
-              "واجهة عربية (RTL) لتصفح مكتبات الإذاعات وتحرير المسودات ومعاينة التنسيق قبل الطباعة.",
+              "توفر واجهة عربية باتجاه RTL لتصفح الإذاعات وتحرير المسودات ومراجعة شكل المستند قبل الطباعة.",
           },
           {
             layer: "واجهة برمجة التطبيقات",
             components: ["ASP.NET Core", "REST API"],
             responsibility:
-              "تستقبل طلبات المحتوى وتنفذ التحقق وهيكلة التعليمات ومنطق إعداد التقارير.",
+              "تعالج طلبات المحتوى، وتتحقق من المدخلات، وتنظم تعليمات الذكاء الاصطناعي، وتنفذ منطق إعداد التقارير.",
           },
           {
             layer: "خط الذكاء الاصطناعي والمستندات",
             components: ["AI Content Integration", "PDF Generation"],
             responsibility:
-              "يساعد في صياغة مسودات الأنشطة والتقارير ثم يحول المحتوى النهائي إلى ملفات PDF قابلة للطباعة.",
+              "يساعد المستخدم على إعداد مسودات الأنشطة والتقارير، ثم يحول المحتوى بعد مراجعته إلى ملفات PDF جاهزة للطباعة.",
           },
         ],
         decisions: [
           {
             choice: "واجهة سير عمل مخصصة بدلا من صندوق دردشة عام",
             rationale:
-              "يحتاج منسقو المدارس إلى مخرجات منتظمة (تقارير وإذاعات وخطط). المدخلات المهيكلة والقوالب القابلة للتعديل تعطي نتائج عملية أكثر.",
+              "يحتاج منسق النشاط إلى مستند محدد مثل تقرير أو إذاعة أو خطة، وليس إلى محادثة مفتوحة. لذلك تساعد النماذج والقوالب على الوصول إلى نتيجة واضحة يمكن مراجعتها وتعديلها.",
           },
           {
             choice: "ASP.NET Core REST API مع React و TypeScript",
             rationale:
-              "يحافظ على منطق التكامل والتحقق في الخادم بينما يمنح المتصفح تجربة تحرير ومعاينة سريعة.",
+              "يبقي منطق التكامل والتحقق في الخادم، ويوفر في المقابل واجهة سريعة لتحرير المحتوى ومعاينته.",
           },
           {
             choice: "تصدير PDF مدمج جاهز للطباعة",
             rationale:
-              "تطبع التقارير المدرسية وتؤرشف رسميا بشكل متكرر، لذا يلغي التصدير المدمج الحاجة إلى النسخ لمحررات خارجية.",
+              "تحتاج المدارس إلى طباعة التقارير وحفظها، لذلك أُضيف تصدير PDF ضمن خطوات العمل بدلا من نقل المحتوى إلى محرر خارجي.",
           },
         ],
         challenges: [
           {
             title: "إبقاء المسودات المولدة منظمة وقابلة للتعديل",
             detail:
-              "النص المولد مباشرة نادرا ما يناسب الصيغة الرسمية دون مراجعة. هيكلة التعليمات في أقسام واضحة مع تعديل فوري يبقي المستخدم متحكما بالمخرج النهائي.",
+              "قد لا تتوافق المسودة التي ينتجها الذكاء الاصطناعي مع الصيغة المطلوبة من أول مرة. لذلك تُعرض في أقسام واضحة ويمكن تعديلها قبل اعتماد النسخة النهائية.",
           },
           {
             title: "تناسق الخط العربي وتخطيط الطباعة (RTL)",
             detail:
-              "تتطلب التقارير العربية محاذاة يمين إلى يسار دقيقة وترقيما واضحا عند التصدير إلى PDF ليطابق المطبوع ما راجعه المستخدم على الشاشة.",
+              "تحتاج المستندات العربية إلى اتجاه RTL صحيح وخطوط واضحة وتوزيع مناسب للصفحات، حتى يظهر ملف PDF المطبوع بالشكل نفسه الذي راجعه المستخدم على الشاشة.",
           },
         ],
         results: [
-          "تم نشر المنصة مباشرة على nashat-seven.vercel.app لأعمال الأنشطة والتقارير المدرسية.",
-          "وصلت المنصة إلى أكثر من 4,500 مستخدم، من بينهم 3,009 زائر و 11,191 مشاهدة صفحة في الشهر الأول فقط (1.3K زائر لصفحة /generator و 1.2K للرئيسية و 1K لصفحة /reports).",
-          "شاركها حساب تعليمي على منصة X (@HsM0help) بشكل عضوي وحقق المنشور 11.3K مشاهدة و 155 إعجابا و 61 حفظا (Bookmark) و 29 إعادة نشر.",
+          "نُشرت المنصة على nashat-seven.vercel.app لتقديم أدوات إعداد الأنشطة والتقارير المدرسية.",
+          "تجاوز عدد مستخدمي المنصة 4,500 مستخدم. وخلال الشهر الأول، سجلت Vercel Analytics عدد 3,009 زائر و11,191 مشاهدة صفحة، منها 1.3K زائر لصفحة /generator و1.2K للرئيسية و1K لصفحة /reports.",
+          "نشر حساب تعليمي (@HsM0help) عن المنصة على X، وحقق المنشور 11.3K مشاهدة و155 إعجابا و61 حفظا و29 إعادة نشر.",
         ],
         traction: {
           metrics: [
-            { value: "4,500+", label: "إجمالي المستخدمين", detail: "3,009 في الشهر الأول فقط" },
-            { value: "11,191", label: "مشاهدة صفحة", detail: "الشهر الأول (Vercel Analytics)" },
-            { value: "11.3K", label: "مشاهدة على X", detail: "مشاركة عضوية من @HsM0help" },
-            { value: "155 / 61", label: "إعجاب / حفظ", detail: "29 إعادة نشر على X" },
+            { value: "4,500+", label: "إجمالي المستخدمين", detail: "منهم 3,009 زائر في الشهر الأول" },
+            { value: "11,191", label: "مشاهدة صفحة", detail: "الشهر الأول · Vercel Analytics" },
+            { value: "11.3K", label: "مشاهدة على X", detail: "منشور @HsM0help" },
+            { value: "155 / 61", label: "إعجاب / حفظ", detail: "29 إعادة نشر" },
           ],
           proofImages: [
             {
               src: "/Images/nashat-analytics.jpg",
-              alt: "إحصائيات Vercel Analytics لمنصة نشاط تظهر 3,009 زائر و 11,191 مشاهدة صفحة خلال 30 يوما",
-              caption: "إحصائيات Vercel Analytics (3,009 زائر، 11,191 مشاهدة صفحة خلال 30 يوما)",
+              alt: "إحصائيات Vercel Analytics لمنصة نشاط: 3,009 زائر و11,191 مشاهدة صفحة خلال 30 يوما",
+              caption: "Vercel Analytics · 3,009 زائر و11,191 مشاهدة صفحة خلال 30 يوما",
             },
             {
               src: "/Images/nashat-x-proof.png",
-              alt: "منشور على منصة X من حساب @HsM0help يشارك منصة نشاط مع 11.3K مشاهدة و 155 إعجابا و 61 حفظا",
-              caption: "مشاركة عضوية على منصة X من @HsM0help (155 إعجابا، 61 حفظا، 11.3K مشاهدة)",
+              alt: "منشور @HsM0help عن نشاط على منصة X، مع 11.3K مشاهدة و155 إعجابا و61 حفظا و29 إعادة نشر",
+              caption: "مشاركة منصة نشاط على X بواسطة @HsM0help · 11.3K مشاهدة",
               link: {
                 label: "عرض المنشور على X",
                 url: "https://x.com/HsM0help/status/2110658711861481637",
@@ -1545,191 +1548,198 @@ const arContent: PortfolioCopy = {
             },
           ],
         },
-        honestyNote: "التطبيق منشور للعامة، بينما مستودع الكود المصدري خاص.",
-      },
-    },
-    {
-      slug: "training-center",
-      index: "03",
-      name: "Training Center Backend",
-      subtitle: "واجهة برمجة تطبيقات لإدارة الدورات والقيود",
-      category: "نظام Backend API",
-      featured: false,
-      status: "خلفية مكتملة",
-      role: "مطور Backend",
-      contributionScope:
-        "تصميم وتنفيذ الـ REST API بالكامل وفق معمارية 3-Tier وطبقة Entity Framework Core ومخطط SQL Server.",
-      oneLine:
-        "واجهة ASP.NET Core REST API منظمة لإدارة طلاب ومدربي ودورات وتسجيلات مركز تدريبي.",
-      summary:
-        "نظام خلفي مبني لإبراز فصل المسؤوليات باستخدام معمارية 3-Tier ومبادئ SOLID، مع نقاط نهاية موثقة بـ Swagger UI لإدارة الدورات وتعيين المدربين وسجلات الطلاب والتسجيلات.",
-      tech: [
-        "C#",
-        "ASP.NET Core",
-        "Entity Framework Core",
-        "SQL Server",
-        "REST API",
-        "3-Tier Architecture",
-        "SOLID",
-      ],
-      githubUrl: "https://github.com/mohmedlq/TrainingCenter-Backend",
-      image: "/Images/training.png",
-      imageAlt: "توثيق Swagger UI لمسارات Courses و Enrollments في مشروع Training Center Backend",
-      imageWidth: 1920,
-      imageHeight: 1080,
-      diagramKey: "training-center",
-      caseStudy: {
-        problem: [
-          "تنسق مراكز التدريب بين كيانات مترابطة: الطلاب والمدربون والدورات والتسجيلات. بدون عقد Backend منظم تتسرب قواعد العمل إلى الـ Controllers ويصعب التوسع.",
-        ],
-        solution: [
-          "بناء ASP.NET Core REST API وفق معمارية 3-Tier مع نقاط نهاية واضحة للإنشاء والتعديل والبحث (مثل تصفية الدورات حسب الرمز أو المدرب أو الحالة، واسترجاع التسجيلات حسب الطالب أو الدورة) موثقة عبر Swagger UI.",
-        ],
-        architectureIntro:
-          "مقسم إلى ثلاث طبقات صريحة بحيث تتطور مسارات HTTP ومنطق الأعمال والتخزين في SQL Server بشكل مستقل.",
-        architectureLayers: [
-          {
-            layer: "طبقة عرض الـ API",
-            components: [
-              "ASP.NET Core Controllers",
-              "DTOs",
-              "Swagger / OpenAPI",
-            ],
-            responsibility:
-              "توفير مسارات REST للدورات والتسجيلات والطلاب والمدربين مع رموز حالة HTTP واضحة.",
-          },
-          {
-            layer: "طبقة منطق الأعمال",
-            components: ["C# Services", "SOLID Interfaces", "Domain Validation"],
-            responsibility:
-              "تغليف قواعد التسجيل وفحص حالة الدورات والتنسيق بين الكيانات.",
-          },
-          {
-            layer: "طبقة الوصول للبيانات والتخزين",
-            components: ["Entity Framework Core", "SQL Server"],
-            responsibility:
-              "إدارة الربط العلائقي وسلامة المفاتيح الأجنبية واستعلامات قاعدة البيانات.",
-          },
-        ],
-        decisions: [
-          {
-            choice: "معمارية 3-Tier مع مبادئ SOLID",
-            rationale:
-              "فصل الـ Controllers عن منطق الأعمال والبيانات يحافظ على تركيز كل طبقة ويهيئ الـ API لأي واجهة أمامية.",
-          },
-          {
-            choice: "توثيق Swagger / OpenAPI",
-            rationale:
-              "يوفر عقدا تفاعليا موثقا لاختبار نقاط النهاية مثل /api/Enrollments و /api/CoursesController مباشرة.",
-          },
-        ],
-        challenges: [
-          {
-            title: "تصميم حدود علائقية واضحة للتسجيلات",
-            detail:
-              "تربط التسجيلات بين الطلاب والدورات مع قواعد للحالة ودورة الحياة. توفير مسارات بحث مخصصة حسب الطالب وحسب الدورة يبسط استهلاك العميل.",
-          },
-        ],
-        results: [
-          "تسليم مستودع Backend مفتوح المصدر وموثق بالكامل لإدارة الدورات والتسجيلات والطلاب والمدربين.",
-        ],
+        honestyNote: "المنصة متاحة للعامة، أما مستودع الكود المصدري فهو خاص.",
       },
     },
     {
       slug: "dvld",
-      index: "04",
-      name: "DVLD System",
+      index: "03",
+      name: "نظام DVLD",
       subtitle: "نظام إدارة رخص القيادة والمركبات",
-      category: "نظام إدارة لسطح المكتب",
+      category: "تطبيق سطح مكتب",
       featured: false,
-      status: "نظام مكتمل",
-      role: "مطور أنظمة و Backend",
+      status: "نظام سطح مكتب مكتمل",
+      role: "مطور Backend وتطبيقات سطح المكتب",
       contributionScope:
-        "تنفيذ تطبيق سطح المكتب بالكامل مع طبقات منطق الأعمال والبيانات وتصميم قاعدة بيانات SQL Server والتكامل عبر ADO.NET.",
+        "تطوير تطبيق سطح المكتب، وبناء معمارية من ثلاث طبقات، وتصميم قاعدة بيانات SQL Server، وتنفيذ منطق الأعمال والوصول إلى البيانات باستخدام ADO.NET.",
       oneLine:
-        "نظام C# لسطح المكتب لإدارة المتقدمين والاختبارات والرخص المحلية والدولية والتجديد والاحتجاز.",
+        "تطبيق C# لإدارة طلبات رخص القيادة والاختبارات وإصدار الرخص وتجديدها والخدمات المرتبطة بها.",
       summary:
-        "نظام إدارة متكامل بـ .NET يحاكي تدفقات عمل إدارة التراخيص الحقيقية، ويشمل تسجيل المتقدمين وجدولة الاختبارات وإصدار الرخص المحلية والدولية واستبدال المفقود أو التالف والتجديد وإدارة الرخص المحتجزة.",
-      tech: [
-        "C#",
-        ".NET",
-        "SQL Server",
-        "ADO.NET",
-        "3-Tier Architecture",
-        "OOP",
-      ],
+        "يحاكي نظام DVLD الإجراءات الأساسية لإدارة رخص القيادة والمركبات؛ بدءا من تسجيل المتقدمين وجدولة الاختبارات، وصولا إلى إصدار الرخص المحلية والدولية واستبدال الرخص وتجديدها وإدارة حالات إيقافها. وُضعت قواعد العمل في طبقة مستقلة للتحقق من شروط كل إجراء.",
+      tech: ["C#", ".NET", "Windows Forms", "SQL Server", "ADO.NET", "3-Tier Architecture", "OOP"],
       githubUrl: "https://github.com/mohmedlq/Drivers-Vehicles-Licensing-System",
       image: "/Images/Dvld.png",
-      imageAlt: "لوحة تحكم نظام DVLD لإدارة رخص القيادة وخدمات الإصدار والاستبدال",
+      imageAlt: "لوحة تطبيق DVLD لإدارة خدمات رخص القيادة والمركبات",
       imageWidth: 1920,
       imageHeight: 1080,
       diagramKey: "dvld",
       caseStudy: {
         problem: [
-          "تتضمن إجراءات رخص القيادة متطلبات مسبقة مترابطة: لا يمكن إصدار رخصة محلية قبل اجتياز الاختبارات، ولا رخصة دولية دون رخصة محلية فعالة، ولا تجديد رخصة محتجزة قبل فك الاحتجاز.",
+          "تمر خدمات رخص القيادة بعدة خطوات مترابطة؛ فإصدار الرخصة أو تجديدها يعتمد على سجل المتقدم وحالة الرخصة الحالية واستيفاء المتطلبات السابقة لكل خدمة.",
+          "لذلك يجب تطبيق هذه الشروط بصورة متسقة عند تسجيل الطلبات وإجراء الاختبارات وإصدار الرخص ومتابعة الخدمات اللاحقة.",
         ],
         solution: [
-          "بناء نظام سطح مكتب كامل بـ C# و .NET مع SQL Server و ADO.NET يفرض هذه القواعد الواقعية عبر تقديم الطلبات والاختبارات والإصدار المحلي والدولي والاستبدال والتجديد والاحتجاز.",
+          "طورت تطبيق سطح مكتب باستخدام C# وSQL Server لإدارة بيانات المتقدمين، وجدولة اختبارات القيادة ونتائجها، وإصدار الرخص المحلية والدولية، واستبدال الرخص المفقودة أو التالفة، وتجديد الرخص وإدارة حالات إيقافها.",
+          "يتولى منطق الأعمال التحقق من متطلبات كل خدمة قبل تنفيذ التغييرات، بينما تتولى ADO.NET تنفيذ عمليات قاعدة البيانات باستخدام استعلامات محددة المعاملات.",
         ],
         architectureIntro:
-          "منفذ بمعمارية 3-Tier صارمة تفصل شاشات سطح المكتب عن كلاسات الأعمال كائنية التوجه واستعلامات ADO.NET المعلمة.",
+          "يتبع التطبيق معمارية من ثلاث طبقات تفصل واجهات Windows Forms عن منطق الأعمال وطبقة الوصول إلى قاعدة بيانات SQL Server.",
         architectureLayers: [
           {
-            layer: "طبقة واجهة سطح المكتب",
-            components: [".NET Windows Forms", "Service Dashboards"],
+            layer: "طبقة العرض",
+            components: ["C# Windows Forms", "شاشات التطبيق", "لوحات الخدمات"],
             responsibility:
-              "توجيه الموظفين خلال إجراءات الإصدار والاستبدال والاختبارات وإدارة الرخص.",
+              "توفر الواجهات اللازمة لإدارة المتقدمين وجدولة الاختبارات وإصدار الرخص وتنفيذ خدمات التجديد والاستبدال.",
           },
           {
             layer: "طبقة منطق الأعمال",
-            components: ["C# OOP Entities", "Workflow Validation"],
+            components: ["C# Classes", "OOP", "Workflow Validation"],
             responsibility:
-              "فرض شروط الترخيص وتواريخ الصلاحية واجتياز الاختبارات وقواعد الاحتجاز.",
+              "تطبق شروط إصدار الرخص، وتتحقق من نتائج الاختبارات وحالة الرخصة، وتدير قواعد كل خدمة.",
           },
           {
-            layer: "طبقة الوصول للبيانات",
-            components: ["ADO.NET", "SQL Server"],
+            layer: "طبقة الوصول إلى البيانات",
+            components: ["ADO.NET", "Parameterized SQL", "SQL Server"],
             responsibility:
-              "تنفيذ استعلامات معلمة على قاعدة بيانات علائقية للأفراد والطلبات والاختبارات والسائقين والرخص.",
+              "تنفذ استعلامات SQL ذات المعاملات وتدير الوصول إلى بيانات الأشخاص والطلبات والاختبارات والسائقين والرخص.",
           },
         ],
         decisions: [
           {
-            choice: "ADO.NET مع استعلامات SQL Server صريحة",
+            choice: "استخدام ADO.NET مع SQL Server",
             rationale:
-              "العمل المباشر مع ADO.NET يبني فهما عميقا للمخططات العلائقية وإدارة الاتصال والاستعلامات المعلمة دون تجريد ORM.",
+              "جعل استخدام ADO.NET التعامل مع قاعدة البيانات مباشرا وواضحا، وأتاح تطبيق الاستعلامات والمعاملات وإدارة الاتصالات بصورة عملية.",
           },
           {
-            choice: "فصل صارم بنمط 3-Tier",
+            choice: "فصل منطق الأعمال عن واجهات التطبيق",
             rationale:
-              "يبقي قواعد العمل المعقدة منفصلة عن أحداث الواجهة لإعادة استخدامها عبر عدة شاشات.",
+              "وضع قواعد الرخص في طبقة مستقلة يمنع تكدس شروط العمل داخل أحداث Windows Forms، ويسهل صيانة القواعد وإعادة استخدامها.",
+          },
+          {
+            choice: "اعتماد معمارية من ثلاث طبقات",
+            rationale:
+              "يفصل هذا التنظيم بين واجهات المستخدم ومنطق الأعمال والوصول إلى البيانات، بحيث تكون مسؤولية كل طبقة واضحة ويمكن تعديلها باستقلالية أكبر.",
           },
         ],
         challenges: [
           {
-            title: "تنسيق قواعد الترخيص متعددة المراحل",
+            title: "إدارة شروط إصدار الرخص متعددة الخطوات",
             detail:
-              "كل نوع خدمة يعتمد على حالة الطلبات والرخص السابقة. نمذجة هذه الفحوصات في طبقة الأعمال منعت الانتقالات غير الصالحة.",
+              "تعتمد كل خدمة على الخطوات السابقة وحالة الرخصة الحالية. لذلك تتحقق طبقة منطق الأعمال من هذه الشروط قبل السماح بتنفيذ العملية.",
+          },
+          {
+            title: "فصل عمليات قاعدة البيانات عن الواجهة",
+            detail:
+              "يساعد تخصيص طبقة للوصول إلى البيانات على إبقاء استعلامات SQL بعيدة عن شيفرة النماذج، وتنظيم التعامل مع قاعدة البيانات من خلال استعلامات ذات معاملات.",
           },
         ],
         results: [
-          "إكمال نظام سطح مكتب متعدد الوحدات يغطي دورة حياة عمليات رخص القيادة ونشره على GitHub.",
+          "إنجاز تطبيق سطح مكتب متعدد الوحدات يغطي الإجراءات الأساسية لإدارة رخص القيادة.",
+          "نشر الكود المصدري للمشروع على GitHub.",
         ],
+        honestyNote:
+          "هذا مشروع سطح مكتب مكتمل، والكود المصدري متاح عبر مستودع GitHub المرتبط.",
+      },
+    },
+    {
+      slug: "ai-api",
+      index: "04",
+      name: "AI API",
+      subtitle: "واجهة موحدة للتكامل مع مزودي الذكاء الاصطناعي",
+      category: "نظام Backend API",
+      featured: false,
+      status: "مشروع API مكتمل",
+      role: "مطور Backend",
+      contributionScope:
+        "تصميم وتطوير ASP.NET Core Web API لربط مزودي الذكاء الاصطناعي، ومعالجة التعليمات المنظمة، والتحكم في إعدادات التوليد، واستقبال استجابات النماذج.",
+      oneLine:
+        "واجهة API موحدة لإرسال التعليمات إلى مزودي ذكاء اصطناعي مختلفين واستقبال الاستجابات بالتنسيق المطلوب.",
+      summary:
+        "يوفر AI API نقطة اتصال موحدة للتعامل مع عدة مزودي ذكاء اصطناعي. يمكن أن يتضمن كل طلب Prompt وJSON Schema يحدد شكل الاستجابة المطلوبة، وقيمة Temperature، والحد الأقصى للـ Tokens. ترسل الواجهة الطلب إلى المزود المحدد وتعيد الاستجابة الناتجة. يدعم المشروع حاليا Google Gemini وGroq وCloudflare، مع إمكانية توسيعه لمزودين آخرين متوافقين من خلال إعداد بيانات الاتصال ومفاتيح API الخاصة بهم.",
+      tech: [
+        "ASP.NET Core Web API",
+        "C#",
+        "Google Gemini",
+        "Groq",
+        "Cloudflare",
+      ],
+      githubUrl: "https://github.com/mohmedlq/Ai_Generation_API",
+      image: "/Images/ai-api.png",
+      imageAlt: "AI API project preview",
+      caseStudy: {
+        problem: [
+          "يتطلب ربط التطبيقات بنماذج الذكاء الاصطناعي التعامل مع واجهات API وصيغ طلبات وطرق إعداد مختلفة لكل مزود. وتنفيذ كل تكامل بصورة منفصلة قد يؤدي إلى تكرار الكود ويجعل الانتقال بين المزودين أكثر صعوبة.",
+          "تحتاج التطبيقات أيضا إلى التحكم في شكل الاستجابة الناتجة، ودرجة عشوائية التوليد، والحد الأقصى لطول المخرجات.",
+        ],
+        solution: [
+          "طورت ASP.NET Core Web API توفر طريقة موحدة لإرسال الطلبات من التطبيقات إلى مزودي الذكاء الاصطناعي المدعومين.",
+          "يمكن أن يحتوي الطلب على Prompt وJSON Schema يصف بنية المخرجات المطلوبة، بالإضافة إلى Temperature وToken Limit. تستخدم الواجهة إعدادات المزود المحدد لإرسال الطلب وإرجاع استجابة النموذج.",
+        ],
+        architectureIntro:
+          "يعمل النظام كطبقة تكامل بين التطبيقات ومزودي الذكاء الاصطناعي. يستقبل إعدادات التوليد، ويحدد المزود المطلوب، ثم يتولى إرسال الطلب ومعالجة الاستجابة.",
+        architectureLayers: [
+          {
+            layer: "طبقة API",
+            components: ["ASP.NET Core Web API", "C#", "Request Validation"],
+            responsibility:
+              "تستقبل طلبات التوليد وتعالج الـ Prompt والـ JSON Schema وإعدادات Temperature وToken Limit واختيار المزود.",
+          },
+          {
+            layer: "طبقة التكامل مع المزودين",
+            components: ["Google Gemini", "Groq", "Cloudflare"],
+            responsibility:
+              "تتصل بالمزود المحدد، وترسل طلب التوليد بالإعدادات المطلوبة، ثم تعالج الاستجابة الواردة.",
+          },
+          {
+            layer: "إعدادات المزودين",
+            components: ["API Keys", "Provider Settings"],
+            responsibility:
+              "تدير مفاتيح الوصول وإعدادات الاتصال اللازمة للتواصل مع كل مزود مدعوم.",
+          },
+        ],
+        decisions: [
+          {
+            choice: "واجهة موحدة لعدة مزودي ذكاء اصطناعي",
+            rationale:
+              "تتيح طبقة التكامل المشتركة للتطبيقات استخدام المزودين المدعومين من خلال عقد API واحد، بدلا من تنفيذ تكامل منفصل مع كل مزود داخل كل تطبيق.",
+          },
+          {
+            choice: "توجيه الاستجابة باستخدام JSON Schema",
+            rationale:
+              "يساعد إرسال JSON Schema مع الطلب على تحديد شكل البيانات المتوقع، ويجعل التعامل مع المخرجات أسهل داخل التطبيقات التي تستهلك الـ API.",
+          },
+          {
+            choice: "إعدادات توليد قابلة للتخصيص",
+            rationale:
+              "يسمح تحديد Temperature وToken Limit لكل طلب بالتحكم في سلوك التوليد وحجم الاستجابة بحسب احتياج العملية.",
+          },
+        ],
+        challenges: [
+          {
+            title: "التعامل مع اختلاف صيغ الطلبات بين المزودين",
+            detail:
+              "تختلف خدمات الذكاء الاصطناعي في المسارات وطرق المصادقة وصيغ الطلبات. لذلك تعزل طبقة التكامل هذه الاختلافات خلف واجهة موحدة حتى لا تضطر التطبيقات إلى التعامل معها مباشرة.",
+          },
+          {
+            title: "إرجاع استجابات ببنية يمكن توقعها",
+            detail:
+              "تحتاج كثير من التطبيقات إلى بيانات منظمة بدلا من نص حر. يساعد تحديد JSON Schema على توجيه النموذج إلى التنسيق المطلوب عندما يدعم المزود المختار التوليد المنظم.",
+          },
+        ],
+        results: [
+          "تطوير ASP.NET Core API مركزية للتواصل مع عدة مزودي ذكاء اصطناعي.",
+          "إتاحة تخصيص Prompt وJSON Schema وTemperature وToken Limit لكل طلب.",
+          "إضافة تكاملات Google Gemini وGroq وCloudflare، مع إمكانية توسيع الواجهة لدعم مزودين آخرين متوافقين.",
+        ],
+        honestyNote:
+          "يدعم المشروع حاليا Google Gemini وGroq وCloudflare. وقد يتطلب إضافة مزود جديد تنفيذ طريقة المصادقة وصيغة الطلب الخاصة به؛ فإضافة مفتاح API وحده لا تكفي مع جميع المزودين.",
       },
     },
   ],
-  additionalWork: [
-    {
-      name: "Banking Management System",
-      category: "مشروع أنظمة و OOP",
-      status: "مكتمل",
-      summary:
-        "تطبيق بنكي بلغة C++ يتضمن بوابتين منفصلتين للموظفين والعملاء مع المصادقة والإيداع والسحب والتحويل والتخزين الدائم عبر الملفات.",
-      tech: ["C++", "OOP", "File Persistence"],
-    },
-  ],
+  additionalWork: [],
 };
 
 export function getPortfolioContent(lang: Language): PortfolioCopy {
   return lang === "ar" ? arContent : enContent;
 }
+

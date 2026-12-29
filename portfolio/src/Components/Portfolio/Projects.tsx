@@ -81,39 +81,6 @@ export default function ProjectsSection() {
             ))}
           </StaggerGroup>
         </div>
-
-        {/* Foundational systems work */}
-        <Reveal className="mt-16 border-t border-[var(--color-line)] pt-10">
-          <p className="font-mono text-xs text-[var(--color-ink-muted)]">
-            {content.work.foundationalEyebrow}
-          </p>
-          <div className="mt-4 divide-y divide-[var(--color-line)] rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-5 sm:px-6">
-            {content.additionalWork.map((item) => (
-              <div
-                key={item.name}
-                className="grid gap-3 py-5 sm:grid-cols-12 sm:items-baseline"
-              >
-                <div className="sm:col-span-4">
-                  <h4 className="text-base font-bold text-[var(--color-ink)]">
-                    {item.name}
-                  </h4>
-                  <p className="mt-0.5 font-mono text-xs text-[var(--color-bronze)]">
-                    {item.category} · {item.status}
-                  </p>
-                </div>
-                <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:col-span-5">
-                  {item.summary}
-                </p>
-                <p
-                  dir="ltr"
-                  className="font-mono text-xs text-[var(--color-ink-secondary)] sm:col-span-3 sm:text-end"
-                >
-                  {item.tech.join(" / ")}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

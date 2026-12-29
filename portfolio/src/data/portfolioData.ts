@@ -15,8 +15,8 @@ export const NAV_ITEMS: NavItem[] = [
 export type ProjectStatus =
   | "Active Product"
   | "Live Web Platform"
-  | "Completed Backend"
-  | "Completed Desktop System";
+  | "Completed Desktop System"
+  | "Completed API Project";
 
 export type ProjectArchitectureLayer = {
   layer: string;
@@ -53,7 +53,7 @@ export type Project = {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
-  diagramKey?: "mowathib" | "nashat" | "training-center" | "dvld";
+  diagramKey?: "mowathib" | "nashat" | "dvld";
   caseStudy: {
     problem: string[];
     solution: string[];
@@ -77,11 +77,11 @@ export const PROJECTS: Project[] = [
     status: "Active Product",
     role: "Full-Stack Developer",
     contributionScope:
-      "Backend architecture, relational database modeling and query optimization, role-based access control, and React frontend workflows.",
+      "Built the backend, designed the relational data model, improved attendance queries, implemented role-based permissions, and developed the React workflows.",
     oneLine:
-      "Operational school attendance platform covering daily tracking, enrollments, role-based access, history, and reporting.",
+      "A school platform for recording attendance, managing student enrollments, reviewing attendance history, and preparing reports.",
     summary:
-      "Built around real school administrative workflows rather than a generic CRUD demo. Mowathib organizes student enrollments, daily attendance recording, role-scoped permissions, longitudinal attendance history, and structured reports on top of an optimized ASP.NET Core and PostgreSQL backend.",
+      "Mowathib was built around the day-to-day work of school staff. It brings student records, class enrollments, attendance entry, role-based permissions, attendance history, and reporting into one application, supported by an ASP.NET Core API and a PostgreSQL database.",
     tech: [
       "ASP.NET Core",
       "C#",
@@ -94,81 +94,81 @@ export const PROJECTS: Project[] = [
     diagramKey: "mowathib",
     caseStudy: {
       problem: [
-        "Schools track daily attendance across multiple grades, classes, and academic periods, yet many still rely on disconnected spreadsheets or paper sheets. That makes it slow to audit attendance history, verify student enrollment status, or prepare timely reports for administration.",
-        "Any reliable platform for this workflow has to enforce strict boundaries between user roles while keeping daily attendance entry fast and dependable.",
+        "Managing attendance across several grades, classes, and academic periods can leave staff working with separate spreadsheets or paper records. Finding a student's past attendance, checking enrollment details, or preparing an administrative report then takes more time than it should.",
+        "Staff members also have different responsibilities and access needs. The system must respect those role boundaries without making daily attendance entry cumbersome.",
       ],
       solution: [
-        "Mowathib centralizes student records, class enrollments, and daily attendance sessions into one web application. Staff log in with role-appropriate permissions, record or review attendance by class and date, and consult attendance history without manual reconciliation.",
-        "On the frontend, React with TypeScript and TanStack Query manages server state, caching, and predictable data synchronization so staff can move between classes and reports smoothly.",
+        "Mowathib brings student records, class enrollments, and daily attendance into one web application. Staff can record or review attendance by class and date, with access limited to the permissions assigned to their role.",
+        "The React and TypeScript frontend gives staff a clear way to work with attendance data. TanStack Query handles API data, caching, and updates as users move between class lists, student records, and reports.",
       ],
       architectureIntro:
-        "The system is structured as a decoupled client-server architecture with clear separation between presentation, API contracts, domain logic, and relational persistence.",
+        "Mowathib uses a client-server structure: the React application communicates with an ASP.NET Core API, which applies the system's rules and reads from or writes to PostgreSQL.",
       architectureLayers: [
         {
           layer: "Client Application",
           components: ["React", "TypeScript", "TanStack Query"],
           responsibility:
-            "Role-aware views for attendance entry, student and enrollment management, history lookup, and server-state caching.",
+            "Provides role-specific screens for attendance entry, student and enrollment management, and attendance history. TanStack Query manages API data and caching.",
         },
         {
           layer: "API & Access Layer",
           components: ["ASP.NET Core", "Role-Based Access Control", "REST Endpoints"],
           responsibility:
-            "Request validation, authentication, role-scoped authorization policies, and structured response contracts.",
+            "Receives and validates requests, handles authentication, and applies role-based authorization before allowing access to protected operations.",
         },
         {
           layer: "Domain & Data Access",
           components: ["C#", "Entity Framework Core", "Query Optimization"],
           responsibility:
-            "Enrollment and attendance business rules, targeted projections, and efficient relational queries.",
+            "Applies enrollment and attendance rules, and uses focused projections and queries to retrieve the data each feature needs.",
         },
         {
           layer: "Database",
           components: ["PostgreSQL", "Relational Schema", "Indexing"],
           responsibility:
-            "Normalized storage for students, enrollments, attendance records, and historical reporting queries.",
+            "Stores student, enrollment, and attendance records in related tables, with indexes to support common lookups and reporting queries.",
         },
       ],
       decisions: [
         {
           choice: "ASP.NET Core and C# for the backend",
           rationale:
-            "Strong static typing, mature dependency injection, and built-in authorization primitives make role-based workflows explicit and easier to maintain.",
+            "C# provides a clear type system, while ASP.NET Core includes dependency injection and authorization features that help keep role-specific access rules explicit and maintainable.",
         },
         {
           choice: "PostgreSQL with Entity Framework Core",
           rationale:
-            "Attendance and enrollment data are inherently relational. PostgreSQL provides strong relational integrity and indexing support, while EF Core enables maintainable, strongly typed data access.",
+            "Attendance records are linked to students and their enrollments, so a relational database is a natural fit. PostgreSQL manages those relationships, while EF Core provides typed, maintainable data access.",
         },
         {
           choice: "React, TypeScript, and TanStack Query on the frontend",
           rationale:
-            "Separating server state from local UI state reduces stale data bugs across attendance views and keeps data fetching declarative.",
+            "TanStack Query keeps API data and caching separate from local interface state. This makes it easier to refresh attendance data and keep screens in sync after changes.",
         },
       ],
       challenges: [
         {
           title: "Modeling enrollment history alongside daily attendance",
           detail:
-            "Students can move classes or change enrollment status across terms. Keeping attendance tied to clean enrollment relationships ensures historical reports remain accurate without corrupting past records.",
+            "Students may move between classes or change enrollment status during the school year. Attendance needs to stay linked to the enrollment that applied at the time, so historical reports continue to reflect past records accurately.",
         },
         {
           title: "Backend query performance for attendance history and reporting",
           detail:
-            "Attendance tables grow continuously over an academic year. Structuring queries with explicit projections and appropriate database access patterns avoids unnecessary data loading during reporting.",
+            "Attendance records accumulate throughout the school year. The API uses focused projections and queries so history and reports retrieve the fields they need instead of loading unnecessary data.",
         },
         {
           title: "Enforcing role boundaries consistently",
           detail:
-            "Different school staff need different levels of visibility and write access. Authorization rules are enforced at the API layer rather than relying only on hidden UI controls.",
+            "Different staff members need different levels of access. The API enforces these permissions on the server, rather than relying on the frontend to hide actions a user should not perform.",
         },
       ],
       results: [
-        "Unified student management, enrollment tracking, attendance recording, history review, and reporting into a single structured platform.",
-        "Established a maintainable full-stack codebase with strict TypeScript contracts on the client and layered ASP.NET Core services backed by PostgreSQL.",
+        "Brings student records, class enrollments, daily attendance, historical records, and reporting together in one platform.",
+        "Built a full-stack application with a React and TypeScript frontend, an ASP.NET Core backend, and PostgreSQL storage.",
       ],
       honestyNote:
-        "Mowathib is an active private platform. Live deployment URLs, repository links, and production screenshots are not publicly linked here.",
+        "Mowathib is an active private school platform. Its live URL, source repository, and production screenshots are not shared publicly.",
     },
   },
   {
@@ -181,11 +181,11 @@ export const PROJECTS: Project[] = [
     status: "Live Web Platform",
     role: "Full-Stack Developer",
     contributionScope:
-      "End-to-end full-stack implementation including REST API design, AI-assisted content drafting workflows, PDF output preparation, and React frontend.",
+      "Built the platform across the API and frontend, including REST endpoints, AI-assisted drafting workflows, and PDF export.",
     oneLine:
-      "Web platform that helps schools plan activities, draft morning broadcasts and reports with AI assistance, and export print-ready PDFs.",
+      "A school activity platform for preparing plans, morning broadcasts, and reports, with AI-assisted drafting and PDF export.",
     summary:
-      "Created to remove repetitive manual formatting in school activity administration. Nashat brings activity planning, broadcast libraries, AI-assisted drafting, and print-ready PDF report generation into a single Arabic-first web workflow.",
+      "Nashat helps school staff prepare activity materials without rebuilding each document from scratch. It brings activity planning, a library of morning broadcasts, AI-assisted drafting, and PDF report generation into one Arabic-first workspace.",
     tech: [
       "ASP.NET Core",
       "React",
@@ -197,164 +197,81 @@ export const PROJECTS: Project[] = [
     ],
     liveUrl: "https://nashat-seven.vercel.app/",
     image: "/Images/nashat.png",
-    imageAlt: "Nashat web application landing interface for school activity content and report generation",
+    imageAlt: "Nashat landing page for school activity planning and report creation",
     imageWidth: 1920,
     imageHeight: 1080,
     diagramKey: "nashat",
     caseStudy: {
       problem: [
-        "School activity coordinators spend hours every week drafting recurring morning broadcasts, documenting school events, and manually formatting reports for printing and submission.",
-        "The work is repetitive and fragmented across word processors, templates, and chat tools, making it hard to keep a consistent structure.",
+        "Preparing school activity materials often means writing morning broadcasts, documenting events, and formatting reports by hand. These tasks can take time away from the other work activity coordinators need to handle.",
+        "When this work is spread across separate documents, templates, and chat tools, staff end up repeating the same formatting steps and have to work harder to keep documents consistent.",
       ],
       solution: [
-        "Nashat consolidates school activity planning, a library of morning broadcasts, report generation, and an AI-assisted content helper into one dedicated platform.",
-        "Users can generate structured drafts, edit the text to match their school's exact context, and produce clean, print-ready PDF documents directly from the same workspace.",
+        "Nashat brings activity planning, a morning broadcast library, report creation, and AI-assisted drafting together in one place.",
+        "Staff can generate a first draft, edit it to fit their school's needs, and export the finished document as a PDF without moving the content into another editor.",
       ],
       architectureIntro:
-        "Nashat connects a responsive React and TypeScript web client to an ASP.NET Core REST API that coordinates content generation, activity templates, and document preparation.",
+        "The React and TypeScript frontend sends requests to an ASP.NET Core REST API. The API handles activity workflows and coordinates AI-assisted drafting and PDF preparation.",
       architectureLayers: [
         {
           layer: "Web Workspace",
           components: ["React", "TypeScript", "Tailwind CSS"],
           responsibility:
-            "Arabic RTL interface for browsing broadcast libraries, editing generated drafts, and previewing print-ready layouts.",
+            "Provides an Arabic, right-to-left interface for browsing broadcasts, editing drafts, and reviewing documents before export.",
         },
         {
           layer: "Application API",
           components: ["ASP.NET Core", "REST API"],
           responsibility:
-            "Handles activity content requests, validation, prompt structuring, and business logic for report workflows.",
+            "Validates requests and handles activity and report workflows, including preparing structured input for AI-assisted drafting.",
         },
         {
           layer: "AI & Document Pipeline",
           components: ["AI Content Integration", "PDF Generation"],
           responsibility:
-            "Assists staff in drafting school activities and reports, then formats the finalized content into printable PDF documents.",
+            "Uses AI to help draft activity content and reports, then prepares the reviewed content for PDF export.",
         },
       ],
       decisions: [
         {
-          choice: "Dedicated workflow UI instead of a generic chat box",
+          choice: "A guided workflow instead of an open chat",
           rationale:
-            "School coordinators need predictable outputs (reports, broadcasts, activity outlines). Structured inputs and editable templates produce far more usable results than open-ended chat.",
+            "The main tasks have clear formats: activity plans, broadcasts, and reports. Guided inputs give staff a useful starting point, while editable drafts let them add the details specific to their school.",
         },
         {
           choice: "ASP.NET Core REST API paired with React and TypeScript",
           rationale:
-            "Keeps AI integration logic and validation cleanly encapsulated on the server while giving the browser a responsive editing and preview experience.",
+            "The API keeps content-generation logic and request validation on the server. The React frontend focuses on editing and previewing the results.",
         },
         {
           choice: "Built-in print-ready PDF output",
           rationale:
-            "School documentation is routinely printed or archived officially. Treating PDF export as a first-class step removes the need to copy text back into external editors.",
+            "Staff often need to print or keep school documents. Exporting to PDF directly from Nashat avoids copying the finished content into a separate editor just to format it for printing.",
         },
       ],
       challenges: [
         {
           title: "Keeping AI-assisted drafts structured and editable",
           detail:
-            "Raw generated text rarely fits official school formats without cleanup. Structuring prompts around clear sections and allowing immediate inline editing keeps the user in full control of the final document.",
+            "AI-generated text may not match a school's wording or requirements on the first attempt. The output is presented as an editable draft so staff can review it and make changes before using it.",
         },
         {
           title: "RTL typography and print layout consistency",
           detail:
-            "Arabic school reports require reliable right-to-left alignment and clean pagination when exported to PDF so printed output matches what the coordinator reviewed on screen.",
+            "Arabic documents need correct right-to-left alignment and consistent page breaks. The exported PDF should keep the same readable layout that staff reviewed on screen.",
         },
       ],
       results: [
-        "Deployed live at nashat-seven.vercel.app for school activity content and report workflows.",
-        "Combined activity planning, broadcast libraries, AI-assisted drafting, and print-ready PDF generation into one cohesive web tool.",
+        "Published as a live web application at nashat-seven.vercel.app.",
+        "Makes activity planning, broadcast references, AI-assisted drafting, and PDF export available in one place.",
       ],
       honestyNote:
-        "The application is deployed publicly, while the source repository remains private.",
-    },
-  },
-  {
-    slug: "training-center",
-    index: "03",
-    name: "Training Center Backend",
-    subtitle: "Course and Enrollment Management API",
-    category: "Backend API System",
-    featured: false,
-    status: "Completed Backend",
-    role: "Backend Developer",
-    contributionScope:
-      "Designed and implemented the complete REST API, 3-Tier Architecture, Entity Framework Core data layer, and SQL Server schema.",
-    oneLine:
-      "Structured ASP.NET Core REST API for managing training center students, instructors, courses, and enrollments.",
-    summary:
-      "A backend management system built to demonstrate clean separation of concerns using 3-Tier Architecture and SOLID principles. Exposes documented Swagger REST endpoints for course lifecycles, instructor assignments, student records, and enrollment operations.",
-    tech: [
-      "C#",
-      "ASP.NET Core",
-      "Entity Framework Core",
-      "SQL Server",
-      "REST API",
-      "3-Tier Architecture",
-      "SOLID",
-    ],
-    githubUrl: "https://github.com/mohmedlq/TrainingCenter-Backend",
-    image: "/Images/training.png",
-    imageAlt: "Swagger UI documentation showing Courses and Enrollments REST API endpoints for Training Center Backend",
-    imageWidth: 1920,
-    imageHeight: 1080,
-    diagramKey: "training-center",
-    caseStudy: {
-      problem: [
-        "Training centers coordinate interlocking entities: students, instructors, courses, and enrollments. Without a well-structured backend contract, business rules leak into controllers or client code and become difficult to extend.",
-      ],
-      solution: [
-        "Built a dedicated ASP.NET Core REST API organized in a 3-Tier Architecture. Courses, instructors, students, and enrollments are exposed through clear CRUD and lookup endpoints (such as filtering courses by code, instructor, or status, and querying enrollments by student or course) documented with Swagger UI.",
-      ],
-      architectureIntro:
-        "Organized into three explicit layers so HTTP routing, domain validation, and SQL Server persistence evolve independently.",
-      architectureLayers: [
-        {
-          layer: "API Presentation Layer",
-          components: ["ASP.NET Core Controllers", "DTOs", "Swagger / OpenAPI"],
-          responsibility:
-            "Exposes REST endpoints for courses, enrollments, students, and instructors with clear HTTP status codes.",
-        },
-        {
-          layer: "Business Logic Layer",
-          components: ["C# Services", "SOLID Interfaces", "Domain Validation"],
-          responsibility:
-            "Encapsulates enrollment rules, course status checks, and coordination between entities.",
-        },
-        {
-          layer: "Data Access & Storage",
-          components: ["Entity Framework Core", "SQL Server"],
-          responsibility:
-            "Manages relational mappings, foreign-key integrity, and database queries.",
-        },
-      ],
-      decisions: [
-        {
-          choice: "3-Tier Architecture with SOLID principles",
-          rationale:
-            "Separating controllers, business logic, and data access keeps each unit focused and prepares the API for frontend consumption without tightly coupling to database models.",
-        },
-        {
-          choice: "Swagger / OpenAPI documentation",
-          rationale:
-            "Provides a verifiable, interactive contract for testing endpoints like /api/Enrollments and /api/CoursesController directly.",
-        },
-      ],
-      challenges: [
-        {
-          title: "Designing clean relational boundaries for enrollments",
-          detail:
-            "Enrollments connect students and courses with status and lifecycle rules. Exposing dedicated lookup routes by student and by course keeps client queries straightforward.",
-        },
-      ],
-      results: [
-        "Delivered a complete, open-source backend repository with documented REST endpoints for courses, enrollments, students, and instructors.",
-      ],
+        "Nashat is available as a live website. Its source repository is private and is not linked publicly.",
     },
   },
   {
     slug: "dvld",
-    index: "04",
+    index: "03",
     name: "DVLD System",
     subtitle: "Driving and Vehicle License Department",
     category: "Desktop Management System",
@@ -362,14 +279,15 @@ export const PROJECTS: Project[] = [
     status: "Completed Desktop System",
     role: "Backend & System Developer",
     contributionScope:
-      "Full desktop application implementation, 3-Tier business and data access layers, SQL Server database design, and ADO.NET integration.",
+      "Built the Windows Forms application, designed the SQL Server database, and implemented the business and data access layers using a three-tier architecture and ADO.NET.",
     oneLine:
-      "Enterprise-style C# desktop system for managing applicants, driving examinations, local and international licenses, renewals, and detentions.",
+      "A C# desktop application for managing driver applications, examinations, local and international licenses, renewals, and related services.",
     summary:
-      "A comprehensive .NET desktop management system modeling real licensing department workflows. Covers applicant registration, test scheduling, issuing local and international licenses, handling lost or damaged replacements, renewals, and detained license release workflows.",
+      "DVLD models the main workflows of a driver licensing department. It covers applicant registration, test scheduling, license issuance, replacements, renewals, and detention-related procedures, with business rules handled separately from the user interface and database access.",
     tech: [
       "C#",
       ".NET",
+      "Windows Forms",
       "SQL Server",
       "ADO.NET",
       "3-Tier Architecture",
@@ -377,61 +295,155 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: "https://github.com/mohmedlq/Drivers-Vehicles-Licensing-System",
     image: "/Images/Dvld.png",
-    imageAlt: "DVLD desktop management system dashboard showing license counts and issuing, replacement, and management services",
+    imageAlt:
+      "DVLD desktop application dashboard showing licensing services and application information",
     imageWidth: 1920,
     imageHeight: 1080,
     diagramKey: "dvld",
     caseStudy: {
       problem: [
-        "Driver licensing workflows involve strict multi-step prerequisites: an applicant cannot receive a local license without passing required tests, cannot obtain an international license without an active local license, and cannot renew a detained license without resolving the detention.",
+        "Driver licensing involves several related steps, and each service has its own requirements. For example, an applicant must complete the required tests before receiving a local license, while an international license depends on holding a valid local one.",
+        "These rules need to be applied consistently across applications, examinations, renewals, replacements, and detention-related services. Keeping them inside UI event handlers would make the application harder to maintain.",
       ],
       solution: [
-        "Built a full C# and .NET desktop system backed by SQL Server and ADO.NET that enforces these real-world rules across application intake, examinations, local and international issuance, replacements for lost or damaged licenses, renewals, and detention management.",
+        "Built a Windows Forms application in C# that manages the licensing workflow from applicant registration through examinations and license services.",
+        "The system supports issuing local and international licenses, replacing lost or damaged licenses, processing renewals, and managing detained licenses. Business rules are handled in a separate layer, while ADO.NET manages communication with SQL Server.",
       ],
       architectureIntro:
-        "Implemented with a strict 3-Tier Architecture separating desktop forms, object-oriented business classes, and parameterized ADO.NET data access.",
+        "The application follows a three-tier architecture that separates the Windows Forms interface, business rules, and SQL Server data access.",
       architectureLayers: [
         {
-          layer: "Desktop UI Layer",
-          components: [".NET Windows Forms", "Service Dashboards"],
+          layer: "Presentation Layer",
+          components: [".NET Windows Forms", "Application Screens", "Service Dashboards"],
           responsibility:
-            "Guides operators through issuing, replacement, examination, and license management workflows.",
+            "Provides the screens used to register applicants, manage applications, schedule examinations, and process licensing services.",
         },
         {
           layer: "Business Logic Layer",
-          components: ["C# OOP Entities", "Workflow Validation"],
+          components: ["C#", "Object-Oriented Design", "Workflow Validation"],
           responsibility:
-            "Enforces licensing prerequisites, expiration checks, test pass requirements, and detention rules.",
+            "Applies licensing requirements, validates application states, and coordinates the steps required for each service.",
         },
         {
           layer: "Data Access Layer",
-          components: ["ADO.NET", "SQL Server"],
+          components: ["ADO.NET", "SQL Server", "Parameterized Queries"],
           responsibility:
-            "Executes parameterized queries against a normalized relational database of people, applications, tests, drivers, and licenses.",
+            "Handles database connections and executes parameterized queries to read and update applicant, test, driver, and license records.",
         },
       ],
       decisions: [
         {
           choice: "ADO.NET with explicit SQL Server queries",
           rationale:
-            "Working directly with ADO.NET and SQL Server builds deep understanding of relational schemas, connection management, and parameterized queries without ORM abstraction.",
+            "Using ADO.NET made database interactions explicit and provided direct experience with connections, commands, parameters, and relational data access.",
         },
         {
-          choice: "Strict 3-Tier separation",
+          choice: "Three-tier architecture",
           rationale:
-            "Keeps complex licensing business rules decoupled from UI event handlers so validation logic stays reusable across multiple forms.",
+            "Separating the interface, business rules, and data access keeps licensing logic out of form event handlers and makes the application easier to maintain as workflows grow.",
         },
       ],
       challenges: [
         {
-          title: "Coordinating stateful multi-step licensing rules",
+          title: "Managing multi-step licensing workflows",
           detail:
-            "Every service type (new local, international, replacement, renewal, detention) depends on prior application and license state. Modeling these checks inside the business layer prevented invalid transitions.",
+            "Each service depends on the applicant's previous records and current license state. The business layer checks these requirements before allowing an operation, helping prevent invalid transitions such as issuing a license before the required tests are completed.",
         },
       ],
       results: [
-        "Completed a multi-module desktop system covering the full lifecycle of driver licensing operations, published on GitHub.",
+        "Completed a multi-module desktop application covering applicant records, examinations, license issuance, replacements, renewals, and detention-related services.",
+        "Published the project source code on GitHub.",
       ],
+      honestyNote:
+        "DVLD is a completed desktop project. Its source code is available in the linked GitHub repository.",
+    },
+  },
+  {
+    slug: "ai-api",
+    index: "04",
+    name: "AI API",
+    subtitle: "Multi-Provider AI Integration API",
+    category: "Backend API",
+    featured: false,
+    status: "Completed API Project",
+    role: "Backend Developer",
+    contributionScope:
+      "Designed and built an ASP.NET Core Web API for integrating AI providers, handling structured prompts, configuring generation parameters, and returning model responses.",
+    oneLine:
+      "A unified API for sending prompts to different AI providers and receiving responses in a requested structure.",
+    summary:
+      "AI API provides one integration point for working with multiple AI providers. Each request can include a prompt, a JSON schema for the expected response, a temperature value, and a token limit. The API sends the request to the selected provider and returns the generated response. Current integrations include Google Gemini, Groq, and Cloudflare, with a structure that can be extended to other compatible providers using their API credentials and connection settings.",
+    tech: ["ASP.NET Core Web API", "C#", "Google Gemini", "Groq", "Cloudflare"],
+    githubUrl: "https://github.com/mohmedlq/Ai_Generation_API",
+    image: "/Images/ai-api.png",
+    imageAlt: "AI API project preview",
+    caseStudy: {
+      problem: [
+        "Integrating AI models into applications often means working with different provider APIs, request formats, and configuration options. Implementing each integration separately can create duplicated code and make it harder to switch providers.",
+        "Applications also need control over the generated response, including its expected structure, creativity, and maximum output length.",
+      ],
+      solution: [
+        "Built a centralized ASP.NET Core Web API that gives client applications a consistent way to send requests to supported AI providers.",
+        "A request can contain a prompt, a JSON schema describing the expected output, a temperature value, and a token limit. The API uses the selected provider's configuration to send the request and return the model response.",
+      ],
+      architectureIntro:
+        "The API acts as an integration layer between client applications and external AI providers. It receives generation settings, selects the configured provider, and handles the provider request and response.",
+      architectureLayers: [
+        {
+          layer: "API Layer",
+          components: ["ASP.NET Core Web API", "C#", "Request Validation"],
+          responsibility:
+            "Receives generation requests and processes the prompt, response schema, temperature, token limit, and provider selection.",
+        },
+        {
+          layer: "Provider Integration",
+          components: ["Google Gemini", "Groq", "Cloudflare"],
+          responsibility:
+            "Connects to the selected provider, sends the configured generation request, and handles the returned response.",
+        },
+        {
+          layer: "Provider Configuration",
+          components: ["API Keys", "Provider Settings"],
+          responsibility:
+            "Stores and applies the credentials and connection settings required to communicate with each supported provider.",
+        },
+      ],
+      decisions: [
+        {
+          choice: "A shared API for multiple AI providers",
+          rationale:
+            "A common integration layer lets client applications use supported providers through one backend contract instead of implementing each provider integration themselves.",
+        },
+        {
+          choice: "Schema-guided response generation",
+          rationale:
+            "Passing a JSON schema with the request helps define the expected response shape and makes generated data easier for client applications to consume.",
+        },
+        {
+          choice: "Configurable generation parameters",
+          rationale:
+            "Allowing each request to set temperature and token limits gives the calling application control over generation behavior and response length.",
+        },
+      ],
+      challenges: [
+        {
+          title: "Handling provider-specific request formats",
+          detail:
+            "AI providers can differ in their endpoints, authentication methods, and request conventions. The integration layer keeps provider communication behind a shared API so client applications do not need to manage those differences directly.",
+        },
+        {
+          title: "Returning responses in a predictable structure",
+          detail:
+            "Many application workflows need structured data rather than free-form text. Supplying a JSON schema gives the model a defined output format to follow where the selected provider supports structured generation.",
+        },
+      ],
+      results: [
+        "Built a centralized ASP.NET Core API for communicating with multiple AI providers.",
+        "Made the prompt, expected JSON schema, temperature, and token limit configurable for each request.",
+        "Added integrations for Google Gemini, Groq, and Cloudflare, with room to extend the API to other compatible providers.",
+      ],
+      honestyNote:
+        "The API currently integrates Google Gemini, Groq, and Cloudflare. Adding another provider may require implementing its specific authentication and request format; an API key alone is not sufficient for every provider.",
     },
   },
 ];
@@ -444,16 +456,7 @@ export type AdditionalWorkItem = {
   tech: string[];
 };
 
-export const ADDITIONAL_WORK: AdditionalWorkItem[] = [
-  {
-    name: "Banking Management System",
-    category: "Systems & OOP Project",
-    status: "Completed",
-    summary:
-      "C++ console banking application featuring separate employee and customer portals, authentication, deposits, withdrawals, transfers, and persistent file-based storage.",
-    tech: ["C++", "OOP", "File Persistence"],
-  },
-];
+export const ADDITIONAL_WORK: AdditionalWorkItem[] = [];
 
 export type SkillCategory = {
   index: string;
@@ -466,7 +469,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     index: "01",
     title: "Backend",
-    summary: "Designing APIs, business logic, authentication, and maintainable server architectures.",
+    summary: "Building REST APIs, implementing business rules and authorization, and organizing server-side code for ongoing maintenance.",
     items: [
       "C#",
       "ASP.NET Core",
@@ -480,7 +483,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     index: "02",
     title: "Frontend",
-    summary: "Building responsive, type-safe interfaces connected cleanly to backend services.",
+    summary: "Developing responsive React interfaces and connecting them to backend APIs with TypeScript and TanStack Query.",
     items: [
       "React",
       "TypeScript",
@@ -493,7 +496,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     index: "03",
     title: "Databases",
-    summary: "Relational schema modeling, query optimization, and reliable data integrity.",
+    summary: "Designing relational schemas, maintaining data integrity, and improving SQL query performance.",
     items: [
       "PostgreSQL",
       "SQL Server",
@@ -506,7 +509,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     index: "04",
     title: "Engineering",
-    summary: "Foundational software design practices for readable, long-lived codebases.",
+    summary: "Applying software design principles to keep code understandable, testable, and maintainable.",
     items: [
       "Object-Oriented Programming",
       "SOLID Principles",
@@ -520,19 +523,19 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const ENGINEERING_PRINCIPLES = [
   {
-    title: "Model the real workflow first",
+    title: "Understand the workflow first",
     detail:
-      "Good software starts by understanding the actual people, constraints, and edge cases before choosing tables or endpoints.",
+      "Understand how people work, the rules they follow, and the exceptions they face before designing the database, API, or interface.",
   },
   {
-    title: "Keep architecture legible",
+    title: "Make responsibilities clear",
     detail:
-      "Clear boundaries between UI, API contracts, domain logic, and persistence make systems easier to debug and extend months later.",
+      "Keep interface code, API contracts, business rules, and data access separate so changes are easier to trace, debug, and maintain.",
   },
   {
-    title: "Prefer dependable simplicity",
+    title: "Keep solutions simple and reliable",
     detail:
-      "Choose proven tools, explicit types, and well-indexed relational queries over unnecessary abstraction.",
+      "Use proven tools and explicit types. Add abstraction when it solves a real problem, and make queries retrieve only the data a feature needs.",
   },
 ];
 
