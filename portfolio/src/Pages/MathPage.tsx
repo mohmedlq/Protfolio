@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Shuffle,
@@ -10,6 +10,8 @@ import {
   Moon,
 } from 'lucide-react';
 import { usePreferences } from '../context/PreferencesContext';
+import { useSeo } from '../seo/useSeo';
+import { mathSeo } from '../seo/routes/math';
 import QuizTab from '../Components/math/QuizTab';
 import StudyTab from '../Components/math/StudyTab';
 import TrueFalseTab from '../Components/math/TrueFalseTab';
@@ -52,16 +54,9 @@ const TABS: readonly TabConfig[] = [
 ] as const;
 
 export default function MathPage() {
+  useSeo(mathSeo);
   const [activeTab, setActiveTab] = useState<TabId>('quiz');
   const { theme, toggleTheme } = usePreferences();
-
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = 'مراجعة الرياضيات | ثالث ثانوي — الفصل الدراسي الأول';
-    return () => {
-      document.title = prevTitle;
-    };
-  }, []);
 
   return (
     <div

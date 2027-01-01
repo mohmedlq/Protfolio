@@ -3,8 +3,11 @@ import NavBar from "../Components/Portfolio/NavBar";
 import Footer from "../Components/Portfolio/Footer";
 import { usePreferences } from "../context/PreferencesContext";
 import { getPortfolioContent } from "../data/portfolioContent";
+import { useSeo } from "../seo/useSeo";
+import { notFoundSeo } from "../seo/routes/notFound";
 
 export default function NotFound() {
+  useSeo(notFoundSeo);
   const { lang } = usePreferences();
   const content = getPortfolioContent(lang);
 

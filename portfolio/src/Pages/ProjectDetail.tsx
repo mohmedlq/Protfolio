@@ -15,9 +15,12 @@ import {
 } from "../Components/Motion/Primitives";
 import { usePreferences } from "../context/PreferencesContext";
 import { getPortfolioContent } from "../data/portfolioContent";
+import { useSeo } from "../seo/useSeo";
+import { getProjectSeo } from "../seo/routes/projects";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
+  useSeo(getProjectSeo(slug));
   const { lang, isRTL } = usePreferences();
   const content = getPortfolioContent(lang);
   const projectIndex = content.projects.findIndex((p) => p.slug === slug);
@@ -27,15 +30,7 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
-    if (project) {
-      document.title = `${project.name} | ${content.brandName}`;
-    } else {
-      document.title = `${content.caseStudy.notFoundTitle} | ${content.brandName}`;
-    }
-    return () => {
-      document.title = content.metaTitle;
-    };
-  }, [content.brandName, content.caseStudy.notFoundTitle, content.metaTitle, project]);
+  }, [slug]);
 
   if (!project) {
     return (
