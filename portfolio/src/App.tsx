@@ -1,12 +1,13 @@
-import Router from "./Router/Router"
+import { Analytics } from "@vercel/analytics/react";
+import Router from "./Router/Router";
 
 function App() {
-
-return(
-  <>
-  <Router/>
-  </>
-)
+  return (
+    <>
+      <Router />
+      <Analytics />
+    </>
+  );
 }
 
-export default App
+export default App;
