@@ -47,8 +47,8 @@ const TABS: readonly TabConfig[] = [
   },
   {
     id: 'study',
-    label: 'الشرح والمراجعة (21)',
-    shortLabel: 'الشرح (21)',
+    label: 'الشرح والمراجعة (39)',
+    shortLabel: 'الشرح (39)',
     icon: BookOpenText,
   },
 ] as const;
@@ -88,7 +88,7 @@ export default function MathPage() {
                   بنك مراجعة الرياضيات التفاعلي
                 </h1>
                 <p className="mt-0.5 text-[11px] leading-snug text-[var(--ink-muted)] sm:text-xs">
-                  ثالث ثانوي — الفصل الدراسي الأول (21 سؤالاً مختاراً)
+                  ثالث ثانوي — الفصل الدراسي الأول (39 سؤالاً مختاراً)
                 </p>
               </div>
             </div>
